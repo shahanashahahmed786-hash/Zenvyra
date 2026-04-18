@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="A refined blend of ancient botanical wisdom and modern science for healthier, stronger hair.">
+    <title>ZenvyraHerb | Botanical Elegance Redefined</title>
+    <!-- Modern Font: Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    <!-- Material Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="style.css">
+
+    <!-- GSAP for Scroll Animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <!-- Three.js Import Map -->
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+            "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+        }
+    }
+    </script>
+</head>
+
+<body>
+    <!-- Abstract Background Effects -->
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+
+    <!-- Fixed 3D Canvas Container -->
+    <div id="canvas-container" class="fixed-3d-canvas">
+        <!-- ThreeJS injected here -->
+        <div id="loading-indicator" class="loading-indicator">
+            <div class="spinner"></div>
+            <p>Loading 3D visualization...</p>
+        </div>
+    </div>
+
+    <!-- Model Switcher (Global UI layer) -->
+    <div class="model-switcher fade-in-up" style="animation-delay: 0.8s;">
+        <button id="btn-black-bottle" class="model-btn active" title="Black Edition">
+            <span class="color-dot black"></span> Black
+        </button>
+        <button id="btn-white-bottle" class="model-btn" title="White Edition">
+            <span class="color-dot white"></span> White
+        </button>
+    </div>
+
+    <nav class="navbar" id="main-nav">
+        <div class="logo">
+            <a href="index.html"
+                style="text-decoration: none; color: inherit; display: flex; align-items: center; gap: 0.5rem;">
+                <span class="material-symbols-outlined">eco</span>
+                ZenvyraHerb
+            </a>
+        </div>
+        <div class="nav-links">
+            <a href="index.html" class="nav-item" data-nav-item="home">Home</a>
+            <a href="ingredients.html" class="nav-item" data-nav-item="ingredients">Ingredients</a>
+            <a href="index.html#science" class="nav-item" data-nav-item="science">Science</a>
+            <a href="shop.html" class="nav-item" data-nav-item="shop">Shop</a>
+            <a href="contact.html" class="nav-item" data-nav-item="contact">Contact</a>
+        </div>
+        <div class="nav-actions">
+            <button id="btn-cart" class="btn-icon" aria-label="Open Cart">
+                <span class="material-symbols-outlined">shopping_cart</span>
+            </button>
+            <button id="btn-mobile-menu" class="btn-icon">
+                <span class="material-symbols-outlined">menu</span>
+            </button>
+        </div>
+    </nav>
+
+    <main>
+        <section class="hero" id="home">
+            <div class="hero-content">
+                <div class="badge fade-in-up">
+                    <span class="badge-dot"></span> The Science of Purity
+                </div>
+                <h1 class="hero-title fade-in-up" style="animation-delay: 0.1s;">
+                    Botanical <span class="text-gradient">Elegance</span> Redefined
+                </h1>
+                <p class="hero-desc fade-in-up" style="animation-delay: 0.2s;">
+                    A thoughtful blend of time-tested botanical ingredients and modern formulation. Created to gently
+                    nourish the scalp, strengthen hair from the roots, and bring back its natural vitality.
+                </p>
+                <div class="hero-actions fade-in-up" style="animation-delay: 0.3s;">
+                    <a href="#science" id="btn-explore" class="btn btn-primary btn-large has-icon"
+                        style="text-decoration: none;">
+                        <span class="material-symbols-outlined">science</span>
+                        Explore the Lab
+                    </a>
+                    <a href="ingredients.html" class="btn btn-outline btn-large">
+                        Our Sourcing
+                    </a>
+                </div>
+
+                <div class="scroll-indicator fade-in-up" style="animation-delay: 0.6s;">
+                    <span class="material-symbols-outlined">mouse</span>
+                    <span>Scroll to discover</span>
+                </div>
+            </div>
+
+            <!-- Spacer for layout balance -->
+            <div class="hero-spacer"></div>
+        </section>
+
+        <section id="problem" class="problem-section">
+            <div class="problem-layout">
+                <div class="problem-content fade-in-up">
+                    <div class="badge">
+                        <span class="badge-dot"></span> The Hair Dilemma
+                    </div>
+                    <h2 class="problem-title">Struggling With<br><span class="text-gradient">Hair Fall?</span></h2>
+                    <p class="problem-desc">
+                        Many everyday shampoos rely on harsh chemicals that can weaken hair over time. They strip away
+                        the scalp’s natural oils, leaving hair dry, fragile, and more prone to breakage.
+                    </p>
+                    <div class="problem-actions">
+                        <a href="product.html" class="btn btn-primary has-icon" style="text-decoration: none;">
+                            <span class="material-symbols-outlined">health_and_safety</span>
+                            Heal Your Hair
+                        </a>
+                    </div>
+                </div>
+
+                <div class="slider-container fade-in-up" style="animation-delay: 0.2s;">
+                    <div class="comparison-slider">
+                        <!-- After Image (Target State) -->
+                        <div class="image-after">
+                            <img src="assets/After.jpg" alt="Healthy Shiny Hair">
+                        </div>
+                        <!-- Before Image (Original State) -->
+                        <div class="image-before">
+                            <img src="assets/Before.jpg" alt="Damaged Hair">
+                        </div>
+                        <!-- Comparison Handle -->
+                        <div class="slider-handle">
+                            <div class="handle-line"></div>
+                            <div class="handle-circle">
+                                <span class="material-symbols-outlined">unfold_more</span>
+                            </div>
+                        </div>
+                        <!-- Hidden Range Input -->
+                        <input type="range" min="0" max="100" value="50" class="slider-input"
+                            id="hair-comparison-slider" aria-label="Hair comparison slider">
+                    </div>
+                    <div class="slider-labels">
+                        <span class="label-before">Before</span>
+                        <span class="label-after">After</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <section id="ingredients" class="features-section">
+            <div class="section-header fade-in-up">
+                <h2 class="section-title">Potent Bio-Actives</h2>
+                <p class="section-subtitle">Every ingredient in our formula is carefully chosen for its purity and
+                    traditional benefits. These botanicals work together to support stronger, healthier-looking hair.
+                </p>
+            </div>
+
+            <div class="features-grid">
+                <!-- Feature 1 -->
+                <div class="feature-card glass-panel fade-in-up" style="animation-delay: 0.1s;">
+                    <div class="card-bg-icon"><span class="material-symbols-outlined">potted_plant</span></div>
+                    <div class="card-icon-wrapper">
+                        <img src="assets/ashwagandha.jpg" alt="Ashwagandha Icon" style="width: 50px; height: 50px;">
+                    </div>
+                    <h3>Ashwagandha</h3>
+                    <p>Hand-picked from high-altitude estates to ensure the highest quality. Known for its ability to
+                        soothe and strengthen from the roots.
+                    </p>
+                    <div class="card-footer">
+                        <span class="material-symbols-outlined icon-small">verified_user</span>
+                        98.4% Pure Extract
+                    </div>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="feature-card glass-panel fade-in-up" style="animation-delay: 0.2s;">
+                    <div class="card-bg-icon"><span class="material-symbols-outlined">ac_unit</span></div>
+                    <div class="card-icon-wrapper">
+                        <img src="assets/rhodiolarosea.jpg" alt="Rhodiola Rosea Icon"
+                            style="width: 50px; height: 50px;">
+                    </div>
+                    <h3>Rhodiola Rosea</h3>
+                    <p>Carefully cold-processed to retain its natural properties. Helps protect your hair against daily
+                        environmental stressors.</p>
+                    <div class="card-footer">
+                        <span class="material-symbols-outlined icon-small">verified_user</span>
+                        Ethically Wild-Harvested
+                    </div>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="feature-card glass-panel fade-in-up" style="animation-delay: 0.3s;">
+                    <div class="card-bg-icon"><span class="material-symbols-outlined">energy_savings_leaf</span></div>
+                    <div class="card-icon-wrapper">
+                        <img src="assets/holybasil.jpg" alt="Holy Basil Icon" style="width: 65px; height: 65px;">
+                    </div>
+                    <h3>Holy Basil</h3>
+                    <p>A revered ancient herb used for centuries to balance the scalp and promote healthy, resilient
+                        hair growth.
+                    </p>
+                    <div class="card-footer">
+                        <span class="material-symbols-outlined icon-small">verified_user</span>
+                        CO2 Supercritical Extract
+                    </div>
+                </div>
+
+                <!-- Feature 4 -->
+                <div class="feature-card glass-panel fade-in-up" style="animation-delay: 0.4s;">
+                    <div class="card-bg-icon"><span class="material-symbols-outlined">flare</span></div>
+                    <div class="card-icon-wrapper">
+                        <img src="assets/turmeric.jpg" alt="Turmeric Root Icon" style="width: 55px; height: 55px;">
+                    </div>
+                    <h3>Turmeric Root</h3>
+                    <p>Deeply nourishing and protective. We use a refined extract that helps revitalize dull hair and
+                        soothe the scalp.</p>
+                    <div class="card-footer">
+                        <span class="material-symbols-outlined icon-small">verified_user</span>
+                        95% Curcuminoids
+                    </div>
+                </div>
+            </div>
+            <div class="section-footer fade-in-up" style="text-align: center; margin-top: 4rem;">
+                <a href="ingredients.html" class="btn btn-outline btn-large">
+                    View All Ingredients
+                </a>
+            </div>
+        </section>
+
+        <section id="science" class="science-section">
+            <div class="science-layout">
+                <div class="science-visual glass-panel fade-in-up">
+                    <div class="mock-data">
+                        <div class="data-row"><span>Extraction Purity</span>
+                            <div class="bar">
+                                <div class="fill" style="width: 99.8%"></div>
+                            </div><span>99.8%</span>
+                        </div>
+                        <div class="data-row"><span>Bio-availability</span>
+                            <div class="bar">
+                                <div class="fill" style="width: 94%"></div>
+                            </div><span>94.0%</span>
+                        </div>
+                        <div class="data-row"><span>Active Compounds</span>
+                            <div class="bar">
+                                <div class="fill" style="width: 87%"></div>
+                            </div><span>87.0%</span>
+                        </div>
+                    </div>
+                    <div class="pulsing-circle"></div>
+                    <div class="science-badge">
+                        <span class="material-symbols-outlined">biotech</span>
+                        Real-time Bio-availability Monitoring
+                    </div>
+                </div>
+
+                <div class="science-content fade-in-up">
+                    <h2 class="section-title">Proven Through<br><span class="text-accent">Rigorous Analysis</span></h2>
+
+                    <ul class="validation-list">
+                        <li class="validation-item">
+                            <div class="check-icon"><span class="material-symbols-outlined">done</span></div>
+                            <div class="item-text">
+                                <h4>Fingerprint Identity Testing</h4>
+                                <p>We use advanced analysis to confirm the authenticity of every plant we use, ensuring
+                                    zero
+                                    fillers or impurities.</p>
+                            </div>
+                        </li>
+                        <li class="validation-item">
+                            <div class="check-icon"><span class="material-symbols-outlined">done</span></div>
+                            <div class="item-text">
+                                <h4>Standardized Potency</h4>
+                                <p>Every bottle undergoes strict testing to guarantee that the active botanical
+                                    ingredients
+                                    are at their most effective levels.</p>
+                            </div>
+                        </li>
+                        <li class="validation-item">
+                            <div class="check-icon"><span class="material-symbols-outlined">done</span></div>
+                            <div class="item-text">
+                                <h4>Microbiological Purity</h4>
+                                <p>Each batch is screened for purity, exceeding industry standards to ensure a clean,
+                                    safe,
+                                    and premium formula.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+        <section id="testimonials" class="testimonials-section">
+            <div class="section-header fade-in-up">
+                <h2 class="section-title">Real People.<br><span class="text-gradient">Real Hair Transformation.</span>
+                </h2>
+                <p class="section-subtitle">Thousands of people are switching to herbal hair care and experiencing
+                    healthier, stronger hair naturally.</p>
+            </div>
+
+            <div class="testimonials-slider-container fade-in-up">
+                <button class="slider-nav-btn prev" id="rev-prev" aria-label="Previous Review">
+                    <span class="material-symbols-outlined">chevron_left</span>
+                </button>
+
+                <div class="testimonials-window">
+                    <div class="testimonials-grid" id="testimonials-grid">
+                        <!-- Content loaded via Firestore -->
+                        <p style="text-align: center; color: var(--text-muted); width: 100%;">Loading reviews...</p>
+                    </div>
+                </div>
+
+                <button class="slider-nav-btn next" id="rev-next" aria-label="Next Review">
+                    <span class="material-symbols-outlined">chevron_right</span>
+                </button>
+
+                <!-- Slider Progress Bar (The "Pro" Timer) -->
+                <div class="slider-progress-container">
+                    <div class="slider-progress-bar" id="slider-progress-bar"></div>
+                </div>
+
+                <!-- Pagination Dots -->
+                <div class="slider-dots" id="slider-dots"></div>
+            </div>
+
+            <!-- Pro Review Submission Form -->
+            <div class="review-submission-wrapper fade-in-up">
+                <div class="review-form-card glass-panel">
+                    <div class="card-glow"></div>
+                    <div class="form-header">
+                        <span class="material-symbols-outlined header-icon">rate_review</span>
+                        <h3 class="form-title">Share Your <span class="text-gradient">Experience</span></h3>
+                        <p class="form-subtitle">Your feedback helps others discover natural hair care.</p>
+                    </div>
+
+                    <form id="review-form">
+                        <div class="form-grid">
+                            <div class="input-group">
+                                <label for="rev-name">Full Name</label>
+                                <input type="text" id="rev-name" placeholder="E.g. Muhammad" required>
+                                <div class="input-line"></div>
+                            </div>
+
+                            <div class="input-group">
+                                <label>How would you rate us?</label>
+                                <div class="star-rating" id="star-rating-container">
+                                    <span class="material-symbols-outlined star fill" data-value="1">star</span>
+                                    <span class="material-symbols-outlined star fill" data-value="2">star</span>
+                                    <span class="material-symbols-outlined star fill" data-value="3">star</span>
+                                    <span class="material-symbols-outlined star fill" data-value="4">star</span>
+                                    <span class="material-symbols-outlined star fill" data-value="5">star</span>
+                                </div>
+                                <input type="hidden" id="rev-rating" value="5">
+                            </div>
+                        </div>
+
+                        <div class="input-group full-width">
+                            <label for="rev-comment">Your Thoughts</label>
+                            <textarea id="rev-comment" placeholder="Tell us about your transformation..."
+                                required></textarea>
+                            <div class="input-line"></div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-large btn-full-width btn-glow-effect">
+                            <span class="material-symbols-outlined">send</span>
+                            Submit My Review
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <script type="module">
+            import { db, collection, addDoc, serverTimestamp, onSnapshot, query, where, orderBy } from "./firebase-config.js";
+
+            // --- Premium Testimonials Controller ---
+            const testimonialsGrid = document.getElementById('testimonials-grid');
+            const reviewsRef = collection(db, "reviews");
+            const qApproved = query(reviewsRef, where("status", "==", "approved"));
+
+            let currentSlide = 0;
+            let slideInterval;
+            let reviewCount = 0;
+            let progress = 0;
+            let progressInterval;
+
+            onSnapshot(qApproved, (snapshot) => {
+                if (snapshot.empty) {
+                    testimonialsGrid.innerHTML = '<p style="text-align: center; color: var(--text-muted); width: 100%;">No reviews yet. Be the first to share your experience!</p>';
+                    return;
+                }
+
+                const approvedReviews = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+                approvedReviews.sort((a, b) => (b.createdAt?.toMillis() || 0) - (a.createdAt?.toMillis() || 0));
+
+                reviewCount = approvedReviews.length;
+                testimonialsGrid.innerHTML = '';
+
+                approvedReviews.forEach((rev) => {
+                    const card = document.createElement('div');
+                    card.className = 'testimonial-card glass-panel';
+                    card.innerHTML = `
+                        <div class="user-info">
+                            <div class="user-meta">
+                                <h4 class="user-name">${rev.name}</h4>
+                                <div class="rating">${'<span class="material-symbols-outlined fill">star</span>'.repeat(rev.rating)}${'<span class="material-symbols-outlined">star</span>'.repeat(5 - rev.rating)}</div>
+                            </div>
+                        </div>
+                        <p class="review-text">"${rev.comment}"</p>
+                    `;
+                    testimonialsGrid.appendChild(card);
+                });
+
+                initSlider();
+            });
+
+            function initSlider() {
+                updateDots();
+                startProgress();
+                moveSlider();
+
+                // Clear existing intervals
+                if (slideInterval) clearInterval(slideInterval);
+                slideInterval = setInterval(nextSlide, 3000);
+            }
+
+            function startProgress() {
+                const bar = document.getElementById('slider-progress-bar');
+                if (!bar) return;
+
+                progress = 0;
+                if (progressInterval) clearInterval(progressInterval);
+
+                progressInterval = setInterval(() => {
+                    progress += 1;
+                    bar.style.width = `${progress}%`;
+                    if (progress >= 100) progress = 0;
+                }, 30); // 30ms * 100 = 3000ms
+            }
+
+            function moveSlider() {
+                const cardWidth = testimonialsGrid.children[0]?.offsetWidth || 0;
+                const gap = 32;
+                const offset = currentSlide * (cardWidth + gap);
+                testimonialsGrid.style.transform = `translateX(-${offset}px)`;
+
+                // Active Dot
+                document.querySelectorAll('.dot').forEach((d, i) => {
+                    d.classList.toggle('active', i === currentSlide);
+                });
+
+                // Active Card highlighting (Middle one on desktop)
+                const visibleCount = getVisibleCount();
+                const centerOffset = Math.floor(visibleCount / 2);
+                document.querySelectorAll('.testimonial-card').forEach((card, i) => {
+                    card.classList.toggle('active-slide', i === currentSlide + centerOffset);
+                });
+            }
+
+            function getVisibleCount() {
+                return window.innerWidth > 1100 ? 3 : (window.innerWidth > 768 ? 2 : 1);
+            }
+
+            function nextSlide() {
+                const maxSlide = Math.max(0, reviewCount - getVisibleCount());
+                currentSlide = (currentSlide >= maxSlide) ? 0 : currentSlide + 1;
+                progress = 0;
+                moveSlider();
+            }
+
+            function prevSlide() {
+                const maxSlide = Math.max(0, reviewCount - getVisibleCount());
+                currentSlide = (currentSlide <= 0) ? maxSlide : currentSlide - 1;
+                progress = 0;
+                moveSlider();
+            }
+
+            function updateDots() {
+                const dotsContainer = document.getElementById('slider-dots');
+                if (!dotsContainer) return;
+
+                const visibleCount = getVisibleCount();
+                const dotCount = Math.max(0, reviewCount - visibleCount + 1);
+
+                dotsContainer.innerHTML = '';
+                for (let i = 0; i < dotCount; i++) {
+                    const dot = document.createElement('div');
+                    dot.className = `dot ${i === currentSlide ? 'active' : ''}`;
+                    dot.onclick = () => {
+                        currentSlide = i;
+                        progress = 0;
+                        moveSlider();
+                        resetTimer();
+                    };
+                    dotsContainer.appendChild(dot);
+                }
+            }
+
+            function resetTimer() {
+                clearInterval(slideInterval);
+                slideInterval = setInterval(nextSlide, 3000);
+            }
+
+            document.getElementById('rev-next')?.addEventListener('click', () => {
+                nextSlide();
+                resetTimer();
+            });
+
+            document.getElementById('rev-prev')?.addEventListener('click', () => {
+                prevSlide();
+                resetTimer();
+            });
+
+            window.addEventListener('resize', () => {
+                updateDots();
+                moveSlider();
+            });
+
+            // --- Star Rating Interface ---
+            const stars = document.querySelectorAll('.star');
+            const ratingInput = document.getElementById('rev-rating');
+
+            stars.forEach(star => {
+                star.addEventListener('click', () => {
+                    const rating = star.getAttribute('data-value');
+                    ratingInput.value = rating;
+                    updateStars(rating);
+                });
+
+                star.addEventListener('mouseenter', () => {
+                    updateStars(star.getAttribute('data-value'));
+                });
+            });
+
+            document.getElementById('star-rating-container')?.addEventListener('mouseleave', () => {
+                updateStars(ratingInput.value);
+            });
+
+            function updateStars(val) {
+                stars.forEach(s => {
+                    s.classList.toggle('fill', s.getAttribute('data-value') <= val);
+                });
+            }
+
+            // --- Submit New Review ---
+            document.getElementById('review-form')?.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const btn = e.target.querySelector('button');
+                const originalText = btn.innerHTML;
+
+                const reviewData = {
+                    name: document.getElementById('rev-name').value,
+                    rating: parseInt(document.getElementById('rev-rating').value),
+                    comment: document.getElementById('rev-comment').value,
+                    status: 'pending',
+                    createdAt: serverTimestamp()
+                };
+
+                try {
+                    btn.innerHTML = '<span class="material-symbols-outlined">sync</span> Submitting...';
+                    btn.disabled = true;
+
+                    await addDoc(collection(db, "reviews"), reviewData);
+
+                    btn.innerHTML = '<span class="material-symbols-outlined">check_circle</span> Thank You! (Awaiting Approval)';
+                    btn.style.background = 'var(--gold)';
+                    btn.style.color = 'var(--bg-dark)';
+
+                    setTimeout(() => {
+                        e.target.reset();
+                        btn.innerHTML = originalText;
+                        btn.style.background = '';
+                        btn.style.color = '';
+                        btn.disabled = false;
+                    }, 5000);
+                } catch (err) {
+                    console.error("Review submission error:", err);
+                    btn.innerHTML = 'Error! Try Again';
+                    btn.disabled = false;
+                }
+            });
+        </script>
+        <section id="cta" class="cta-section">
+            <div class="cta-container fade-in-up">
+                <div class="cta-glow"></div>
+                <div class="cta-content">
+                    <div class="badge">
+                        <span class="badge-dot"></span> Limited Batch Availability
+                    </div>
+                    <h2 class="cta-title">Start Your Hair<br><span class="text-gradient">Recovery Today</span></h2>
+                    <p class="cta-desc">Give your hair the care it deserves with a formula inspired by nature and
+                        crafted for healthier, stronger hair.</p>
+                    <div class="cta-actions">
+                        <a href="shop.html" class="btn btn-primary btn-large btn-glow-effect"
+                            style="text-decoration: none;">
+                            <span class="material-symbols-outlined">shopping_bag</span>
+                            Shop Now
+                        </a>
+                    </div>
+                    <div class="cta-footer-note">
+                        <span class="material-symbols-outlined">verified_user</span>
+                        100% Botanical Science &middot; Lab Tested
+                    </div>
+                </div>
+
+                <!-- Subtle Leaf Patterns (CSS-only or abstract) -->
+                <div class="leaf-pattern lp-1"></div>
+                <div class="leaf-pattern lp-2"></div>
+            </div>
+        </section>
+    </main>
+
+
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content fade-in-up">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <span class="material-symbols-outlined">eco</span>
+                        ZenvyraHerb
+                    </div>
+                    <p style="margin-top: 1rem;">Botanical elegance redefined. Healing your hair with the finest natural
+                        ingredients from around the world.</p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-column">
+                        <h4>Shop</h4>
+                        <a href="shop.html">All Products</a>
+                        <a href="ingredients.html">Our Ingredients</a>
+                        <a href="index.html#science">The Science</a>
+                    </div>
+                    <div class="footer-column">
+                        <h4>About</h4>
+                        <a href="about.html#story">Our Story</a>
+                        <a href="about.html#sustainability">Sustainability</a>
+                        <a href="about.html#lab-results">Lab Results</a>
+                    </div>
+                    <div class="footer-column">
+                        <h4>Support</h4>
+                        <a href="contact.html">Contact Us</a>
+                        <a href="about.html#faq">FAQ</a>
+                        <a href="about.html#shipping">Shipping & Returns</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                &copy; 2026 ZenvyraHerb Lab. All rights reserved. | <a href="about.html#faq"
+                    style="color:var(--text-muted); text-decoration:none;">Privacy</a> | <a href="about.html#faq"
+                    style="color:var(--text-muted); text-decoration:none;">Terms</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="cart.js"></script>
+    <script type="module" src="main.js"></script>
+
+
+</body>
+
+</html>

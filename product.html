@@ -1,0 +1,1228 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZenvyraHerb Herbal Shampoo | Product Detail</title>
+    <!-- Modern Font: Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    <!-- Material Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Three.js Import Map -->
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+            "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+        }
+    }
+    </script>
+
+    <style>
+        /* PDP Specific Styles */
+        .pdp-page {
+            background-color: var(--bg-dark);
+            color: #f0f7f4;
+        }
+
+        .pdp-section {
+            padding: 6rem 5%;
+            position: relative;
+            z-index: 10;
+        }
+
+        .glow-bg {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(100px);
+            z-index: 0;
+            pointer-events: none;
+            opacity: 0.15;
+        }
+
+        /* Section 1: Hero */
+        .pdp-hero {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            max-width: 1300px;
+            margin: 0 auto;
+            padding-top: 10rem;
+        }
+
+        .pdp-hero-left {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .pdp-hero-glow {
+            width: 80%;
+            height: 80%;
+            background: var(--primary);
+            top: 10%;
+            left: 10%;
+            animation: pulse-glow 10s ease-in-out infinite alternate;
+        }
+
+        @keyframes pulse-glow {
+            0% {
+                transform: scale(1) translate(0, 0) translateZ(0);
+            }
+
+            100% {
+                transform: scale(1.1) translate(10px, 10px) translateZ(0);
+            }
+        }
+
+        .pdp-product-img {
+            width: 100%;
+            max-width: 450px;
+            z-index: 2;
+            filter: drop-shadow(0 40px 50px rgba(0, 0, 0, 0.6));
+            animation: float-bottle 6s ease-in-out infinite;
+            transform: translateZ(0);
+            will-change: transform;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+        }
+
+        @keyframes float-bottle {
+
+            0%,
+            100% {
+                transform: translateY(0) rotate(0);
+            }
+
+            50% {
+                transform: translateY(-20px) rotate(2deg);
+            }
+        }
+
+        .pdp-hero-right {
+            max-width: 600px;
+            z-index: 2;
+        }
+
+        .pdp-title {
+            font-size: clamp(2.5rem, 4vw, 3.5rem);
+            line-height: 1.1;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #fff, #a0b8af);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .pdp-price {
+            font-size: 2.5rem;
+            color: #fff;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: baseline;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .pdp-price-sale {
+            color: var(--gold);
+        }
+
+        .pdp-price-regular {
+            text-decoration: line-through;
+            color: var(--text-muted);
+            font-size: 1.5rem;
+            font-weight: 400;
+        }
+
+        .pdp-discount-badge {
+            background: var(--primary);
+            color: var(--bg-dark);
+            font-size: 0.85rem;
+            padding: 0.3rem 0.8rem;
+            border-radius: 50px;
+            font-weight: 800;
+            vertical-align: middle;
+            box-shadow: 0 5px 15px rgba(17, 212, 147, 0.3);
+        }
+
+        .pdp-savings-note {
+            display: block;
+            font-size: 1rem;
+            color: var(--primary);
+            font-weight: 600;
+            margin-top: 0.5rem;
+            width: 100%;
+        }
+
+        .pdp-desc {
+            font-size: 1.15rem;
+            color: #a0b8af;
+            line-height: 1.7;
+            margin-bottom: 2rem;
+        }
+
+        .pdp-highlights {
+            list-style: none;
+            margin-bottom: 2.5rem;
+        }
+
+        .pdp-highlights li {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+            color: #fff;
+        }
+
+        .pdp-highlights .material-symbols-outlined {
+            color: var(--primary);
+            font-size: 1.25rem;
+            background: rgba(17, 212, 147, 0.1);
+            padding: 0.3rem;
+            border-radius: 50%;
+        }
+
+        .pdp-actions {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .qty-selector {
+            display: flex;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            padding: 0.5rem;
+        }
+
+        .qty-btn {
+            background: transparent;
+            border: none;
+            color: #fff;
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 0 1rem;
+        }
+
+        .qty-input {
+            width: 40px;
+            text-align: center;
+            background: transparent;
+            border: none;
+            color: #fff;
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+
+        /* Section 2: Benefits */
+        .pdp-benefits-section {
+            background: linear-gradient(to bottom, rgba(8, 17, 12, 0), rgba(13, 30, 22, 0.5), rgba(8, 17, 12, 0));
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .pdp-benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .benefit-card {
+            background: rgba(8, 17, 12, 0.6);
+            border: 1px solid rgba(17, 212, 147, 0.1);
+            border-radius: 1.5rem;
+            padding: 3rem 2rem;
+            text-align: center;
+            transition: all 0.4s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .benefit-card:hover {
+            border-color: rgba(17, 212, 147, 0.4);
+            transform: translateY(-5px);
+            background: rgba(13, 30, 22, 0.8);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .benefit-icon {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, rgba(17, 212, 147, 0.1), transparent);
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 20px rgba(17, 212, 147, 0.2);
+            transition: all 0.4s ease;
+        }
+
+        .benefit-card:hover .benefit-icon {
+            background: var(--primary);
+            color: #000;
+            transform: scale(1.1);
+        }
+
+        .benefit-card h3 {
+            font-size: 1.35rem;
+            margin-bottom: 1rem;
+            color: #fff;
+        }
+
+        .benefit-card p {
+            color: #a0b8af;
+            font-size: 0.95rem;
+        }
+
+        /* Section 3: Ingredients */
+        .pdp-ingredients-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+            gap: 2rem;
+            max-width: 1000px;
+            margin: 0 auto 3rem;
+        }
+
+        .pdp-ingredient-card {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 1rem;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .pdp-ingredient-card:hover {
+            background: rgba(212, 175, 55, 0.05);
+            border-color: rgba(212, 175, 55, 0.3);
+            transform: translateY(-5px);
+        }
+
+        .pdp-ingredient-card img {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid rgba(212, 175, 55, 0.2);
+            margin-bottom: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .ingredient-note {
+            text-align: center;
+            font-size: 1.1rem;
+            color: var(--gold);
+            font-style: italic;
+            margin-bottom: 3rem;
+        }
+
+        /* Section 4: How to Use */
+        .how-to-use-section {
+            background: radial-gradient(circle at right center, rgba(17, 212, 147, 0.05) 0%, transparent 60%);
+        }
+
+        .steps-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .step-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 2rem;
+            margin-bottom: 2.5rem;
+            background: rgba(13, 30, 22, 0.6);
+            backdrop-filter: blur(5px);
+            padding: 2rem;
+            border-radius: 1rem;
+            border-left: 4px solid var(--primary);
+            transition: transform 0.3s ease;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .step-item:hover {
+            transform: translateX(10px);
+            background: rgba(17, 40, 29, 0.8);
+        }
+
+        .step-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            opacity: 0.8;
+            line-height: 1;
+        }
+
+        .step-text {
+            font-size: 1.2rem;
+            color: #fff;
+            padding-top: 0.2rem;
+        }
+
+        /* Section 5: Reviews */
+        .pdp-reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .pdp-review-card {
+            background: rgba(8, 17, 12, 0.8);
+            border-top: 2px solid var(--primary);
+            padding: 2.5rem;
+            border-radius: 0 0 1rem 1rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .pdp-review-card:hover {
+            transform: translateY(-5px);
+            background: rgba(13, 30, 22, 1);
+        }
+
+        .pdp-star-rating {
+            color: var(--gold);
+            margin-bottom: 1.5rem;
+            font-size: 1.25rem;
+        }
+
+        .pdp-star-rating .material-symbols-outlined {
+            font-variation-settings: 'FILL' 1;
+        }
+
+        /* Section 6: FAQ */
+        .faq-section {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            margin-bottom: 1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .faq-question {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 0;
+            cursor: pointer;
+            font-size: 1.2rem;
+            font-weight: 500;
+            color: #fff;
+            transition: color 0.3s ease;
+        }
+
+        .faq-question:hover {
+            color: var(--primary);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+            color: #a0b8af;
+            line-height: 1.6;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 300px;
+            padding-bottom: 1.5rem;
+        }
+
+        .faq-item.active .faq-icon {
+            transform: rotate(180deg);
+        }
+
+        .faq-icon {
+            transition: transform 0.4s ease;
+        }
+
+        /* Section 7: CTA */
+        .pdp-cta-section {
+            text-align: center;
+            padding: 8rem 5%;
+            background: linear-gradient(to top, rgba(13, 30, 22, 0.8), rgba(8, 17, 12, 1));
+            border-top: 1px solid rgba(212, 175, 55, 0.1);
+        }
+
+        .pdp-cta-title {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: #fff;
+        }
+
+        .pdp-cta-text {
+            font-size: 1.2rem;
+            color: #a0b8af;
+            max-width: 600px;
+            margin: 0 auto 3rem;
+        }
+
+        /* Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (max-width: 900px) {
+            .pdp-hero {
+                grid-template-columns: 1fr;
+                text-align: center;
+                padding-top: 8rem;
+            }
+
+            .pdp-hero-left {
+                margin: 0 auto;
+            }
+
+            .pdp-actions,
+            .pdp-highlights li {
+                justify-content: center;
+            }
+
+            .step-item {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+
+<body class="pdp-page">
+
+    <!-- Navigation -->
+    <nav class="navbar scrolled" id="main-nav">
+        <div class="logo">
+            <a href="index.html"
+                style="text-decoration: none; color: inherit; display: flex; align-items: center; gap: 0.5rem;">
+                <span class="material-symbols-outlined">eco</span>
+                ZenvyraHerb
+            </a>
+        </div>
+        <div class="nav-links">
+            <a href="index.html" class="nav-item" data-nav-item="home">Home</a>
+            <a href="ingredients.html" class="nav-item" data-nav-item="ingredients">Ingredients</a>
+            <a href="index.html#science" class="nav-item" data-nav-item="science">Science</a>
+            <a href="shop.html" class="nav-item" data-nav-item="shop">Shop</a>
+            <a href="contact.html" class="nav-item" data-nav-item="contact">Contact</a>
+        </div>
+        <div class="nav-actions">
+            <button id="btn-cart" class="btn-icon" aria-label="Open Cart">
+                <span class="material-symbols-outlined">shopping_cart</span>
+            </button>
+            <button id="btn-mobile-menu" class="btn-icon">
+                <span class="material-symbols-outlined">menu</span>
+            </button>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Section 1: Product Hero -->
+        <section class="pdp-section pdp-hero" style="margin-top: 50px;">
+            <div class="pdp-hero-left reveal">
+                <div class="glow-bg pdp-hero-glow"></div>
+                <!-- Premium bottle image -->
+                <img src="assets/zenvyra_bottle.png" alt="ZenvyraHerb Herbal Shampoo" class="pdp-product-img">
+            </div>
+            <div class="pdp-hero-right reveal" style="transition-delay: 0.2s;">
+                <h1 class="pdp-title">ZenvyraHerb Herbal Shampoo</h1>
+                <div class="pdp-price"><span class="loading-dots">...</span></div>
+                <p class="pdp-desc">
+                    A botanical shampoo crafted with powerful herbal ingredients to gently cleanse, nourish the scalp,
+                    and support stronger, healthier hair.
+                </p>
+                <ul class="pdp-highlights">
+                    <li><span class="material-symbols-outlined">spa</span> Herbal Inspired Formula</li>
+                    <li><span class="material-symbols-outlined">diversity_1</span> Suitable for All Hair Types</li>
+                    <li><span class="material-symbols-outlined">water_drop</span> Gentle for Daily Use</li>
+                </ul>
+                <span class="size-selector-label">Select Volume</span>
+                <div class="size-selector" id="size-selector-pdp">
+                    <!-- Loaded dynamically from Firebase -->
+                </div>
+
+                <div class="pdp-actions">
+                    <div class="qty-selector">
+                        <button class="qty-btn" onclick="decreaseQty()">-</button>
+                        <input type="text" value="1" class="qty-input" id="qty" readonly>
+                        <button class="qty-btn" onclick="increaseQty()">+</button>
+                    </div>
+                    <button class="btn btn-primary btn-large" onclick="handleAddToCart()">Add to Cart</button>
+                    <button class="btn btn-buy btn-large" onclick="handleBuyNow()"
+                        style="background: var(--gold); color: #000; box-shadow: 0 10px 20px rgba(212, 175, 55, 0.2);">Buy
+                        Now</button>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Section 2: Key Benefits -->
+        <section class="pdp-section pdp-benefits-section">
+            <div class="section-header reveal">
+                <h2 class="section-title">Why Your Hair Will Love It</h2>
+            </div>
+            <div class="pdp-benefits-grid">
+                <div class="benefit-card reveal" style="transition-delay: 0.1s;">
+                    <div class="benefit-icon"><span class="material-symbols-outlined"
+                            style="font-size: 2.5rem;">timeline</span></div>
+                    <h3>Stronger Hair Roots</h3>
+                    <p>Helps support stronger hair from the roots.</p>
+                </div>
+                <div class="benefit-card reveal" style="transition-delay: 0.2s;">
+                    <div class="benefit-icon"><span class="material-symbols-outlined"
+                            style="font-size: 2.5rem;">health_and_safety</span></div>
+                    <h3>Healthier Scalp</h3>
+                    <p>Helps maintain a balanced and refreshed scalp.</p>
+                </div>
+                <div class="benefit-card reveal" style="transition-delay: 0.3s;">
+                    <div class="benefit-icon"><span class="material-symbols-outlined"
+                            style="font-size: 2.5rem;">auto_awesome</span></div>
+                    <h3>Improved Shine and Texture</h3>
+                    <p>Hair looks smoother, softer, and naturally shiny.</p>
+                </div>
+                <div class="benefit-card reveal" style="transition-delay: 0.4s;">
+                    <div class="benefit-icon"><span class="material-symbols-outlined"
+                            style="font-size: 2.5rem;">clean_hands</span></div>
+                    <h3>Gentle Daily Cleansing</h3>
+                    <p>Cleans hair without stripping natural moisture.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Ingredients Overview -->
+        <section class="pdp-section">
+            <div class="section-header reveal">
+                <h2 class="section-title">Powered by Herbal Ingredients</h2>
+            </div>
+            <div class="pdp-ingredients-grid reveal">
+                <div class="pdp-ingredient-card">
+                    <img src="assets/amla.png" alt="Amla">
+                    <h4>Amla</h4>
+                </div>
+                <div class="pdp-ingredient-card">
+                    <img src="assets/reetha.jpg" alt="Reetha">
+                    <h4>Reetha</h4>
+                </div>
+                <div class="pdp-ingredient-card">
+                    <img src="assets/shikakai.jpg" alt="Shikakai">
+                    <h4>Shikakai</h4>
+                </div>
+                <div class="pdp-ingredient-card">
+                    <img src="assets/aloevera.jpg" alt="Aloe Vera">
+                    <h4>Aloe Vera</h4>
+                </div>
+                <div class="pdp-ingredient-card">
+                    <img src="assets/hibiscus.jpg" alt="Hibiscus">
+                    <h4>Hibiscus</h4>
+                </div>
+                <div class="pdp-ingredient-card">
+                    <img src="assets/coconutoil.jpg" alt="Coconut Oil">
+                    <h4>Coconut Oil</h4>
+                </div>
+            </div>
+            <p class="ingredient-note reveal">"Plus 30+ additional botanical ingredients in our proprietary herbal
+                blend."</p>
+            <div style="text-align: center;" class="reveal">
+                <a href="ingredients.html" class="btn btn-outline btn-large">View Full Ingredients</a>
+            </div>
+        </section>
+
+        <!-- Section 4: How to Use -->
+        <section class="pdp-section how-to-use-section">
+            <div class="section-header reveal">
+                <h2 class="section-title">How to Use</h2>
+            </div>
+            <div class="steps-container">
+                <div class="step-item reveal" style="transition-delay: 0.1s;">
+                    <div class="step-number">1</div>
+                    <div class="step-text">Apply a small amount of shampoo to wet hair.</div>
+                </div>
+                <div class="step-item reveal" style="transition-delay: 0.2s;">
+                    <div class="step-number">2</div>
+                    <div class="step-text">Gently massage into the scalp and hair.</div>
+                </div>
+                <div class="step-item reveal" style="transition-delay: 0.3s;">
+                    <div class="step-number">3</div>
+                    <div class="step-text">Rinse thoroughly with water.</div>
+                </div>
+                <div class="step-item reveal" style="transition-delay: 0.4s;">
+                    <div class="step-number">4</div>
+                    <div class="step-text">Repeat if necessary.</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: Customer Reviews -->
+        <section class="pdp-section">
+            <div class="section-header reveal">
+                <h2 class="section-title">Real Customer Experiences</h2>
+            </div>
+
+            <div class="testimonials-slider-container reveal">
+                <button class="slider-nav-btn prev" id="rev-prev" aria-label="Previous Review">
+                    <span class="material-symbols-outlined">chevron_left</span>
+                </button>
+
+                <div class="testimonials-window">
+                    <div class="testimonials-grid" id="testimonials-grid">
+                        <!-- Content loaded via Firestore -->
+                        <p style="text-align: center; color: var(--text-muted); width: 100%;">Loading reviews...</p>
+                    </div>
+                </div>
+
+                <button class="slider-nav-btn next" id="rev-next" aria-label="Next Review">
+                    <span class="material-symbols-outlined">chevron_right</span>
+                </button>
+
+                <!-- Slider Progress Bar -->
+                <div class="slider-progress-container">
+                    <div class="slider-progress-bar" id="slider-progress-bar"></div>
+                </div>
+
+                <!-- Pagination Dots -->
+                <div class="slider-dots" id="slider-dots"></div>
+            </div>
+
+            <!-- Pro Review Submission Form -->
+            <div class="review-submission-wrapper reveal">
+                <div class="review-form-card glass-panel">
+                    <div class="card-glow"></div>
+                    <div class="form-header">
+                        <span class="material-symbols-outlined header-icon">rate_review</span>
+                        <h3 class="form-title">Share Your <span class="text-gradient">Experience</span></h3>
+                        <p class="form-subtitle">Your feedback helps others discover natural hair care.</p>
+                    </div>
+
+                    <form id="review-form">
+                        <div class="form-grid">
+                            <div class="input-group">
+                                <label for="rev-name">Full Name</label>
+                                <input type="text" id="rev-name" placeholder="E.g. Muhammad" required>
+                                <div class="input-line"></div>
+                            </div>
+
+                            <div class="input-group">
+                                <label>How would you rate us?</label>
+                                <div class="star-rating" id="star-rating-container">
+                                    <span class="material-symbols-outlined star fill" data-value="1">star</span>
+                                    <span class="material-symbols-outlined star fill" data-value="2">star</span>
+                                    <span class="material-symbols-outlined star fill" data-value="3">star</span>
+                                    <span class="material-symbols-outlined star fill" data-value="4">star</span>
+                                    <span class="material-symbols-outlined star fill" data-value="5">star</span>
+                                </div>
+                                <input type="hidden" id="rev-rating" value="5">
+                            </div>
+                        </div>
+
+                        <div class="input-group full-width">
+                            <label for="rev-comment">Your Thoughts</label>
+                            <textarea id="rev-comment" placeholder="Tell us about your transformation..."
+                                required></textarea>
+                            <div class="input-line"></div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-large btn-full-width btn-glow-effect">
+                            <span class="material-symbols-outlined">send</span>
+                            Submit My Review
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 6: FAQ -->
+        <section class="pdp-section">
+            <div class="section-header reveal">
+                <h2 class="section-title">Product Questions</h2>
+            </div>
+            <div class="faq-section reveal">
+                <div class="faq-item" onclick="toggleFaq(this)">
+                    <div class="faq-question">
+                        Is this shampoo suitable for all hair types?
+                        <span class="material-symbols-outlined faq-icon">expand_more</span>
+                    </div>
+                    <div class="faq-answer">
+                        Yes, our herbal formulation is carefully crafted to be gentle and effective for all hair types,
+                        including straight, wavy, curly, and coily hair.
+                    </div>
+                </div>
+                <div class="faq-item" onclick="toggleFaq(this)">
+                    <div class="faq-question">
+                        Is it safe for daily use?
+                        <span class="material-symbols-outlined faq-icon">expand_more</span>
+                    </div>
+                    <div class="faq-answer">
+                        Absolutely. Our formula provides gentle daily cleansing without stripping your hair of its
+                        natural moisture.
+                    </div>
+                </div>
+                <div class="faq-item" onclick="toggleFaq(this)">
+                    <div class="faq-question">
+                        Does it contain sulfates or parabens?
+                        <span class="material-symbols-outlined faq-icon">expand_more</span>
+                    </div>
+                    <div class="faq-answer">
+                        No, we prioritize herbal ingredients and avoid harsh artificial sulfates and parabens to ensure
+                        a safe experience for your hair and scalp.
+                    </div>
+                </div>
+                <div class="faq-item" onclick="toggleFaq(this)">
+                    <div class="faq-question">
+                        Are the ingredients natural?
+                        <span class="material-symbols-outlined faq-icon">expand_more</span>
+                    </div>
+                    <div class="faq-answer">
+                        We use a proprietary blend of over 30 botanical ingredients inspired by ancient herbal wisdom,
+                        combined with an elegant modern formulation.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 7: Final Call To Action -->
+        <section class="pdp-cta-section reveal">
+            <h2 class="pdp-cta-title">Start Your Herbal Hair Care Journey</h2>
+            <p class="pdp-cta-text">
+                Experience the power of herbal ingredients crafted to support stronger and healthier hair.
+            </p>
+            <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                <button class="btn btn-primary btn-large" onclick="handleBuyNow()"
+                    style="background: var(--gold); color: #000; box-shadow: 0 10px 20px rgba(212, 175, 55, 0.2);">Buy
+                    Now</button>
+                <a href="ingredients.html" class="btn btn-outline btn-large">Explore Ingredients</a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content reveal">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <span class="material-symbols-outlined">eco</span>
+                        ZenvyraHerb
+                    </div>
+                    <p style="margin-top: 1rem;">Botanical elegance redefined. Healing your hair with the finest natural
+                        ingredients from around the world.</p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-column">
+                        <h4>Shop</h4>
+                        <a href="shop.html">All Products</a>
+                        <a href="ingredients.html">Our Ingredients</a>
+                        <a href="index.html#science">The Science</a>
+                    </div>
+                    <div class="footer-column">
+                        <h4>About</h4>
+                        <a href="about.html#story">Our Story</a>
+                        <a href="about.html#sustainability">Sustainability</a>
+                        <a href="about.html#lab-results">Lab Results</a>
+                    </div>
+                    <div class="footer-column">
+                        <h4>Support</h4>
+                        <a href="contact.html">Contact Us</a>
+                        <a href="about.html#faq">FAQ</a>
+                        <a href="about.html#shipping">Shipping & Returns</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                &copy; 2026 ZenvyraHerb Lab. All rights reserved. | <a href="about.html#faq"
+                    style="color:var(--text-muted); text-decoration:none;">Privacy</a> | <a href="about.html#faq"
+                    style="color:var(--text-muted); text-decoration:none;">Terms</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Scroll reveal animation
+        const reveals = document.querySelectorAll('.reveal');
+        function revealOnScroll() {
+            for (let i = 0; i < reveals.length; i++) {
+                const windowHeight = window.innerHeight;
+                const elementTop = reveals[i].getBoundingClientRect().top;
+                const elementVisible = 100;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add('active');
+                }
+            }
+        }
+        window.addEventListener('scroll', revealOnScroll);
+        // Trigger on load
+        setTimeout(revealOnScroll, 100);
+
+        // Mobile menu toggle
+        const btnMobileMenu = document.getElementById('btn-mobile-menu');
+        const navLinks = document.querySelector('.nav-links');
+        if (btnMobileMenu) {
+            btnMobileMenu.addEventListener('click', () => {
+                navLinks.classList.toggle('active');
+            });
+        }
+
+        // Quantity selector logic
+        function increaseQty() {
+            const qtyInput = document.getElementById('qty');
+            qtyInput.value = parseInt(qtyInput.value) + 1;
+        }
+        function decreaseQty() {
+            const qtyInput = document.getElementById('qty');
+            if (parseInt(qtyInput.value) > 1) {
+                qtyInput.value = parseInt(qtyInput.value) - 1;
+            }
+        }
+
+        // Size selector logic (now managed by Firebase module below)
+        window.selectSize = function (size, regPrice, salePrice, onSale, element) {
+            window.currentSize = size;
+            window.currentRegPrice = regPrice;
+            window.currentSalePrice = salePrice;
+            window.currentOnSale = onSale;
+            
+            const hasSale = onSale && salePrice && salePrice < regPrice;
+
+            // Update price display
+            const priceDisplay = document.querySelector('.pdp-price');
+            if (priceDisplay) {
+                if (hasSale) {
+                    const savings = regPrice - salePrice;
+                    const percent = Math.round((savings / regPrice) * 100);
+                    priceDisplay.innerHTML = `
+                        <span class="pdp-price-sale">Rs. ${salePrice.toLocaleString()}</span>
+                        <span class="pdp-price-regular">Rs. ${regPrice.toLocaleString()}</span>
+                        <span class="pdp-discount-badge">${percent}% OFF</span>
+                        <span class="pdp-savings-note">You save Rs. ${savings.toLocaleString()} - Limited time offer!</span>
+                    `;
+                } else {
+                    priceDisplay.innerHTML = `<span class="pdp-price-sale">Rs. ${regPrice.toLocaleString()}</span>`;
+                }
+            }
+
+            // Update active button state
+            const buttons = document.querySelectorAll('#size-selector-pdp .size-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            if (element) element.classList.add('active');
+        }
+
+        function handleAddToCart(silent = false) {
+            addToCart('shampoo-premium', 'ZenvyraHerb Herbal Shampoo', currentRegPrice, currentSalePrice, currentOnSale, currentSize, 'assets/zenvyra_bottle.png', silent);
+        }
+
+        function handleBuyNow() {
+            handleAddToCart(true); // silent add
+            window.location.href = 'checkout.html';
+        }
+
+        // FAQ Toggle
+        function toggleFaq(element) {
+            const isActive = element.classList.contains('active');
+            const allItems = document.querySelectorAll('.faq-item');
+            allItems.forEach(item => item.classList.remove('active'));
+            if (!isActive) {
+                element.classList.add('active');
+            }
+        }
+    </script>
+    <script src="cart.js"></script>
+    <script type="module" src="main.js"></script>
+
+
+    <script type="module">
+        import { db, doc, collection, addDoc, serverTimestamp, onSnapshot, query, where, orderBy } from "./firebase-config.js";
+
+        // --- Premium Testimonials Controller ---
+        const testimonialsGrid = document.getElementById('testimonials-grid');
+        const reviewsRef = collection(db, "reviews");
+        const qApproved = query(reviewsRef, where("status", "==", "approved"));
+
+        let currentSlide = 0;
+        let slideInterval;
+        let reviewCount = 0;
+        let progress = 0;
+        let progressInterval;
+
+        // --- Product Variant Synchronizer with Instant Caching ---
+        const sizeContainer = document.getElementById('size-selector-pdp');
+        const priceDisplay = document.querySelector('.pdp-price');
+        const prodRef = doc(db, "products", "shampoo-premium");
+
+        // Instant Cache Load
+        const cachedData = localStorage.getItem('zenvyra_prod_shampoo');
+        if (cachedData) {
+            try {
+                const variants = JSON.parse(cachedData);
+                renderProductVariants(variants);
+            } catch (e) { console.error("Cache corrupted"); }
+        }
+
+        onSnapshot(prodRef, (docSnap) => {
+            if (!docSnap.exists() || !docSnap.data().variants) return;
+            const variants = docSnap.data().variants;
+            if (variants.length === 0) return;
+
+            // Save to cache for next visit
+            localStorage.setItem('zenvyra_prod_shampoo', JSON.stringify(variants));
+            renderProductVariants(variants);
+        });
+
+        function renderProductVariants(variants) {
+            sizeContainer.innerHTML = '';
+            variants.forEach((v, index) => {
+                const btn = document.createElement('button');
+                const isSelected = window.currentSize ? v.size === window.currentSize : index === 0;
+                btn.className = 'size-btn' + (isSelected ? ' active' : '');
+                btn.textContent = v.size;
+                
+                const reg = v.regularPrice || v.price || 0;
+                const sale = v.salePrice || 0;
+                const onSale = !!v.onSale;
+
+                btn.onclick = () => selectSize(v.size, reg, sale, onSale, btn);
+                sizeContainer.appendChild(btn);
+            });
+
+            // If nothing selected yet, pick first
+            if (!window.currentSize) {
+                const v = variants[0];
+                selectSize(v.size, v.regularPrice || v.price || 0, v.salePrice || 0, !!v.onSale, sizeContainer.children[0]);
+            } else {
+                // Just update the price for current size if it changed in DB
+                const currentV = variants.find(v => v.size === window.currentSize);
+                if (currentV) {
+                    selectSize(currentV.size, currentV.regularPrice || currentV.price || 0, currentV.salePrice || 0, !!currentV.onSale, sizeContainer.querySelector('.size-btn.active'));
+                }
+            }
+        }
+
+        onSnapshot(qApproved, (snapshot) => {
+            if (snapshot.empty) {
+                testimonialsGrid.innerHTML = '<p style="text-align: center; color: var(--text-muted); width: 100%;">No reviews yet. Be the first to share your experience!</p>';
+                return;
+            }
+
+            const approvedReviews = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+            approvedReviews.sort((a, b) => (b.createdAt?.toMillis() || 0) - (a.createdAt?.toMillis() || 0));
+
+            reviewCount = approvedReviews.length;
+            testimonialsGrid.innerHTML = '';
+
+            approvedReviews.forEach((rev) => {
+                const card = document.createElement('div');
+                card.className = 'testimonial-card glass-panel';
+                card.innerHTML = `
+                    <div class="user-info">
+                        <div class="user-meta">
+                            <h4 class="user-name">${rev.name}</h4>
+                            <div class="rating">${'<span class="material-symbols-outlined fill">star</span>'.repeat(rev.rating)}${'<span class="material-symbols-outlined">star</span>'.repeat(5 - rev.rating)}</div>
+                        </div>
+                    </div>
+                    <p class="review-text">"${rev.comment}"</p>
+                `;
+                testimonialsGrid.appendChild(card);
+            });
+
+            initSlider();
+        });
+
+        function initSlider() {
+            updateDots();
+            startProgress();
+            moveSlider();
+
+            // Clear existing intervals
+            if (slideInterval) clearInterval(slideInterval);
+            slideInterval = setInterval(nextSlide, 3000);
+        }
+
+        function startProgress() {
+            const bar = document.getElementById('slider-progress-bar');
+            if (!bar) return;
+
+            progress = 0;
+            if (progressInterval) clearInterval(progressInterval);
+
+            progressInterval = setInterval(() => {
+                progress += 1;
+                bar.style.width = `${progress}%`;
+                if (progress >= 100) progress = 0;
+            }, 30); // 30ms * 100 = 3000ms
+        }
+
+        function moveSlider() {
+            const cardWidth = testimonialsGrid.children[0]?.offsetWidth || 0;
+            const gap = 32;
+            const offset = currentSlide * (cardWidth + gap);
+            testimonialsGrid.style.transform = `translateX(-${offset}px)`;
+
+            // Active Dot
+            document.querySelectorAll('.dot').forEach((d, i) => {
+                d.classList.toggle('active', i === currentSlide);
+            });
+
+            // Active Card highlighting (Middle one on desktop)
+            const visibleCount = getVisibleCount();
+            const centerOffset = Math.floor(visibleCount / 2);
+            document.querySelectorAll('.testimonial-card').forEach((card, i) => {
+                card.classList.toggle('active-slide', i === currentSlide + centerOffset);
+            });
+        }
+
+        function getVisibleCount() {
+            return window.innerWidth > 1100 ? 3 : (window.innerWidth > 768 ? 2 : 1);
+        }
+
+        function nextSlide() {
+            const maxSlide = Math.max(0, reviewCount - getVisibleCount());
+            currentSlide = (currentSlide >= maxSlide) ? 0 : currentSlide + 1;
+            progress = 0;
+            moveSlider();
+        }
+
+        function prevSlide() {
+            const maxSlide = Math.max(0, reviewCount - getVisibleCount());
+            currentSlide = (currentSlide <= 0) ? maxSlide : currentSlide - 1;
+            progress = 0;
+            moveSlider();
+        }
+
+        function updateDots() {
+            const dotsContainer = document.getElementById('slider-dots');
+            if (!dotsContainer) return;
+
+            const visibleCount = getVisibleCount();
+            const dotCount = Math.max(0, reviewCount - visibleCount + 1);
+
+            dotsContainer.innerHTML = '';
+            for (let i = 0; i < dotCount; i++) {
+                const dot = document.createElement('div');
+                dot.className = `dot ${i === currentSlide ? 'active' : ''}`;
+                dot.onclick = () => {
+                    currentSlide = i;
+                    progress = 0;
+                    moveSlider();
+                    resetTimer();
+                };
+                dotsContainer.appendChild(dot);
+            }
+        }
+
+        function resetTimer() {
+            clearInterval(slideInterval);
+            slideInterval = setInterval(nextSlide, 3000);
+        }
+
+        document.getElementById('rev-next')?.addEventListener('click', () => {
+            nextSlide();
+            resetTimer();
+        });
+
+        document.getElementById('rev-prev')?.addEventListener('click', () => {
+            prevSlide();
+            resetTimer();
+        });
+
+        window.addEventListener('resize', () => {
+            updateDots();
+            moveSlider();
+        });
+
+        // --- Star Rating Interface ---
+        const stars = document.querySelectorAll('.star');
+        const ratingInput = document.getElementById('rev-rating');
+
+        stars.forEach(star => {
+            star.addEventListener('click', () => {
+                const rating = star.getAttribute('data-value');
+                ratingInput.value = rating;
+                updateStars(rating);
+            });
+
+            star.addEventListener('mouseenter', () => {
+                updateStars(star.getAttribute('data-value'));
+            });
+        });
+
+        document.getElementById('star-rating-container')?.addEventListener('mouseleave', () => {
+            updateStars(ratingInput.value);
+        });
+
+        function updateStars(val) {
+            stars.forEach(s => {
+                s.classList.toggle('fill', s.getAttribute('data-value') <= val);
+            });
+        }
+
+        // --- Submit New Review ---
+        document.getElementById('review-form')?.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btn = e.target.querySelector('button');
+            const originalText = btn.innerHTML;
+
+            const reviewData = {
+                name: document.getElementById('rev-name').value,
+                rating: parseInt(document.getElementById('rev-rating').value),
+                comment: document.getElementById('rev-comment').value,
+                status: 'pending',
+                createdAt: serverTimestamp()
+            };
+
+            try {
+                btn.innerHTML = '<span class="material-symbols-outlined">sync</span> Submitting...';
+                btn.disabled = true;
+
+                await addDoc(collection(db, "reviews"), reviewData);
+
+                btn.innerHTML = '<span class="material-symbols-outlined">check_circle</span> Thank You! (Awaiting Approval)';
+                btn.style.background = 'var(--gold)';
+                btn.style.color = 'var(--bg-dark)';
+
+                setTimeout(() => {
+                    e.target.reset();
+                    btn.innerHTML = originalText;
+                    btn.style.background = '';
+                    btn.style.color = '';
+                    btn.disabled = false;
+                }, 5000);
+            } catch (err) {
+                console.error("Review submission error:", err);
+                btn.innerHTML = 'Error! Try Again';
+                btn.disabled = false;
+            }
+        });
+    </script>
+</body>
+
+</html>

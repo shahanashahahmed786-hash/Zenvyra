@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Track Your Order | ZenvyraHerb Botanical Elegance</title>
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Three.js Import Map -->
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+            "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+        }
+    }
+    </script>
+
+    <style>
+        :root {
+            --primary: #11d493;
+            --primary-glow: rgba(17, 212, 147, 0.4);
+            --bg-dark: #050a08;
+            --bg-panel: rgba(13, 30, 22, 0.7);
+            --border-light: rgba(255, 255, 255, 0.08);
+            --text-main: #e0e7e4;
+            --text-muted: #a0b8af;
+            --gold: #d4af37;
+
+            --status-processing: #d4af37;
+            --status-shipped: #3498db;
+            --status-delivered: #11d493;
+            --status-cancelled: #e74c3c;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            font-family: 'Outfit', sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+            background-image:
+                radial-gradient(circle at 10% 20%, rgba(17, 212, 147, 0.05) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(212, 175, 55, 0.03) 0%, transparent 40%);
+        }
+
+        .container-track {
+            max-width: 1000px;
+            margin: 120px auto 100px;
+            padding: 0 1.5rem;
+        }
+
+        /* Ambient Glows */
+        .ambient-glow {
+            position: fixed;
+            width: 600px;
+            height: 600px;
+            border-radius: 50%;
+            filter: blur(120px);
+            z-index: -1;
+            opacity: 0.15;
+            pointer-events: none;
+        }
+
+        .glow-1 {
+            top: -10%;
+            left: -10%;
+            background: var(--primary);
+        }
+
+        .glow-2 {
+            bottom: -10%;
+            right: -10%;
+            background: var(--gold);
+        }
+
+        /* Header Section */
+        .header-section {
+            text-align: center;
+            margin-bottom: 4rem;
+            animation: fadeInDown 1s ease;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header-section h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            letter-spacing: -2px;
+            margin-bottom: 1rem;
+        }
+
+        .header-section span {
+            color: var(--primary);
+        }
+
+        .header-section p {
+            color: var(--text-muted);
+            font-size: 1.2rem;
+        }
+
+        /* Search Form Card */
+        .search-card {
+            background: var(--bg-panel);
+            backdrop-filter: blur(30px);
+            border: 1px solid var(--border-light);
+            border-radius: 3rem;
+            padding: 3.5rem;
+            box-shadow: 0 50px 100px rgba(0, 0, 0, 0.6);
+            margin-bottom: 4rem;
+        }
+
+        .search-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr auto;
+            gap: 1.5rem;
+            align-items: flex-end;
+        }
+
+        .input-box {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .input-box label {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding-left: 0.5rem;
+        }
+
+        .input-box input {
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid var(--border-light);
+            padding: 1.25rem 1.5rem;
+            border-radius: 1.25rem;
+            color: #fff;
+            font-size: 1.1rem;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .input-box input:focus {
+            border-color: var(--primary);
+            background: rgba(17, 212, 147, 0.05);
+            box-shadow: 0 0 20px rgba(17, 212, 147, 0.1);
+        }
+
+        .btn-track {
+            background: var(--primary);
+            color: #050a08;
+            border: none;
+            padding: 1.25rem 2.5rem;
+            border-radius: 1.25rem;
+            font-size: 1.1rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            height: 4rem;
+        }
+
+        .btn-track:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px var(--primary-glow);
+            background: #2bf0ad;
+        }
+
+        /* Results Wrapper */
+        #results-wrapper {
+            display: none;
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Overview Card */
+        .overview-card {
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.01));
+            border: 1px solid var(--border-light);
+            border-radius: 2.5rem;
+            padding: 2.5rem;
+            margin-bottom: 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .overview-id-box h2 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .btn-copy {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: inline-flex;
+        }
+
+        .btn-copy:hover {
+            color: var(--primary);
+            transform: scale(1.1);
+        }
+
+        .status-badge {
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .badge-processing {
+            background: rgba(212, 175, 55, 0.15);
+            color: var(--status-processing);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+        }
+
+        .badge-shipped {
+            background: rgba(52, 152, 219, 0.15);
+            color: var(--status-shipped);
+            border: 1px solid rgba(52, 152, 219, 0.3);
+        }
+
+        .badge-delivered {
+            background: rgba(17, 212, 147, 0.15);
+            color: var(--status-delivered);
+            border: 1px solid rgba(17, 212, 147, 0.3);
+        }
+
+        /* Progress Tracker */
+        .tracker-container {
+            padding: 4rem 2rem;
+            position: relative;
+            margin-bottom: 4rem;
+        }
+
+        .tracker-line-bg {
+            position: absolute;
+            top: 5.5rem;
+            left: 10%;
+            width: 80%;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.05);
+            z-index: 1;
+            border-radius: 2px;
+        }
+
+        .tracker-line-fill {
+            position: absolute;
+            top: 5.5rem;
+            left: 10%;
+            height: 4px;
+            background: var(--primary);
+            z-index: 2;
+            transition: width 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 0 20px var(--primary-glow);
+            border-radius: 2px;
+        }
+
+        .tracker-steps {
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+            z-index: 3;
+        }
+
+        .step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.25rem;
+            width: 120px;
+            text-align: center;
+        }
+
+        .step-icon {
+            width: 50px;
+            height: 50px;
+            background: #0d1e16;
+            border: 2px solid var(--border-light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.6s ease;
+            position: relative;
+        }
+
+        .step-icon .material-symbols-outlined {
+            font-size: 1.4rem;
+            color: var(--text-muted);
+            transition: all 0.5s ease;
+        }
+
+        .step-label {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            transition: all 0.5s ease;
+            text-transform: uppercase;
+        }
+
+        /* Step States */
+        .step.active .step-icon {
+            border-color: var(--primary);
+            background: var(--primary);
+            box-shadow: 0 0 30px var(--primary-glow);
+        }
+
+        .step.active .step-icon .material-symbols-outlined {
+            color: #050a08;
+            font-variation-settings: 'FILL' 1;
+        }
+
+        .step.active .step-label {
+            color: var(--primary);
+        }
+
+        .step.completed .step-icon {
+            border-color: var(--primary);
+            background: var(--primary-light);
+        }
+
+        .step.completed .step-icon .material-symbols-outlined {
+            color: var(--primary);
+        }
+
+        .step.completed .step-label {
+            color: #fff;
+        }
+
+        /* Detail Cards Grid */
+        .detail-grid {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr;
+            gap: 2.5rem;
+        }
+
+        .card {
+            background: var(--bg-panel);
+            border: 1px solid var(--border-light);
+            border-radius: 2.5rem;
+            padding: 2.5rem;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .card h3 {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 1.25rem;
+            color: var(--primary);
+            margin-bottom: 2rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            padding-bottom: 1rem;
+        }
+
+        .item-row {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+            background: rgba(0, 0, 0, 0.2);
+            padding: 1.25rem;
+            border-radius: 1.5rem;
+        }
+
+        .item-row img {
+            width: 60px;
+            height: 60px;
+            border-radius: 1rem;
+            object-fit: cover;
+        }
+
+        .item-info {
+            flex: 1;
+        }
+
+        .item-name {
+            font-weight: 700;
+            font-size: 1.05rem;
+            display: block;
+            margin-bottom: 0.25rem;
+        }
+
+        .item-var {
+            color: var(--primary);
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            display: block;
+            margin-bottom: 0.25rem;
+        }
+
+        .item-qty {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .item-price-total {
+            font-weight: 800;
+            color: #fff;
+            font-size: 1.1rem;
+        }
+
+        .pricing-box {
+            margin-top: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .price-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1rem;
+        }
+
+        .price-label {
+            color: var(--text-muted);
+        }
+
+        .price-val {
+            font-weight: 600;
+        }
+
+        .price-total {
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            padding-top: 1.5rem;
+            margin-top: 0.5rem;
+            font-size: 1.5rem;
+            color: var(--primary);
+            font-weight: 800;
+        }
+
+        .info-section {
+            margin-bottom: 2.5rem;
+        }
+
+        .info-section:last-child {
+            margin-bottom: 0;
+        }
+
+        .info-label {
+            display: block;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .info-val {
+            font-size: 1.1rem;
+            font-weight: 600;
+            line-height: 1.5;
+            color: #fff;
+        }
+
+        /* Estimated Section */
+        .est-card {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.1), transparent);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            padding: 2rem;
+            border-radius: 2rem;
+            margin-bottom: 2.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        /* Support Section */
+        .support-card {
+            text-align: center;
+            margin-top: 6rem;
+            background: linear-gradient(to right, transparent, rgba(17, 212, 147, 0.05), transparent);
+            padding: 4rem 2rem;
+            border-radius: 3rem;
+        }
+
+        .btn-support {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            margin: 0.5rem;
+        }
+
+        .btn-whatsapp {
+            background: #25d366;
+            color: #fff;
+        }
+
+        .btn-whatsapp:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(37, 211, 102, 0.3);
+        }
+
+        .error-msg {
+            display: none;
+            background: rgba(231, 76, 60, 0.1);
+            border: 1px solid rgba(231, 76, 60, 0.2);
+            color: #e74c3c;
+            padding: 1.5rem;
+            border-radius: 1.5rem;
+            text-align: center;
+            margin-top: 2rem;
+            font-weight: 700;
+        }
+
+        /* Loading Spinner */
+        .loader {
+            display: none;
+            width: 40px;
+            height: 40px;
+            border: 4px solid rgba(255, 255, 255, 0.1);
+            border-top: 4px solid var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 2rem auto;
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        @media (max-width: 900px) {
+            .container-track {
+                margin-top: 100px;
+                padding: 0 1rem;
+                width: 100%;
+                overflow-x: hidden;
+            }
+            .header-section h1 {
+                font-size: 2.5rem;
+            }
+            .search-card {
+                padding: 2rem 1.5rem;
+                border-radius: 2rem;
+            }
+            .search-grid {
+                grid-template-columns: 1fr;
+                gap: 1.25rem;
+            }
+            .btn-track {
+                width: 100%;
+                justify-content: center;
+            }
+            .detail-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+            .overview-card {
+                flex-direction: column;
+                text-align: center;
+                padding: 1.5rem;
+                border-radius: 1.5rem;
+                gap: 1.5rem;
+            }
+            .overview-id-box h2 {
+                font-size: 1.4rem;
+                justify-content: center;
+            }
+            .tracker-container {
+                padding: 2rem 1rem;
+                margin-left: 0.5rem;
+            }
+            .tracker-steps {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 2.5rem;
+                padding-left: 3rem;
+            }
+            .tracker-line-bg {
+                left: 44px;
+                top: 0;
+                height: 100%;
+                width: 4px;
+            }
+            .tracker-line-fill {
+                left: 44px;
+                top: 0;
+                width: 4px;
+                height: 0%;
+            }
+            .step {
+                flex-direction: row;
+                width: 100%;
+                text-align: left;
+                gap: 1rem;
+            }
+            .step-label {
+                font-size: 0.8rem;
+            }
+            .card {
+                padding: 1.5rem;
+                border-radius: 1.5rem;
+            }
+            .item-row {
+                padding: 1rem;
+                gap: 1rem;
+            }
+            .item-name {
+                font-size: 0.95rem;
+            }
+            .item-price-total {
+                font-size: 1rem;
+            }
+            .price-total {
+                font-size: 1.25rem;
+            }
+            .support-card {
+                padding: 3rem 1rem;
+                margin-top: 3rem;
+            }
+            .navbar.mobile-nav-fix {
+                width: 95% !important;
+                padding: 1rem 1.5rem !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="ambient-glow glow-1"></div>
+    <div class="ambient-glow glow-2"></div>
+
+    <!-- Minimal Header -->
+    <nav class="navbar scrolled mobile-nav-fix" style="padding: 1.25rem 5%; width: 92%; max-width: 1200px;">
+        <div class="logo">
+            <a href="index.html"
+                style="text-decoration: none; color: inherit; display: flex; align-items: center; gap: 0.5rem;">
+                <span class="material-symbols-outlined" style="color: var(--primary);">eco</span>
+                ZenvyraHerb
+            </a>
+        </div>
+        <div class="nav-actions">
+            <a href="shop.html" class="nav-item"
+                style="text-decoration: none; font-size: 0.9rem; font-weight: 700; display: flex; align-items: center; gap: 0.5rem;">
+                <span class="material-symbols-outlined">arrow_back</span>
+                Back to Shop
+            </a>
+        </div>
+    </nav>
+
+    <main class="container-track">
+        <header class="header-section">
+            <h1>Track Your <span>Order</span></h1>
+            <p>Enter your details below to see your order's real-time journey.</p>
+        </header>
+
+        <!-- Search Form Card -->
+        <div class="search-card">
+            <form id="track-form" class="search-grid" onsubmit="event.preventDefault(); return false;">
+                <div class="input-box">
+                    <label>Order ID</label>
+                    <input type="text" id="orderId" placeholder="e.g. ZNV-123456" required>
+                </div>
+                <div class="input-box">
+                    <label>Phone Number</label>
+                    <input type="tel" id="phoneNum" placeholder="e.g. +92 XXXXXXXXXX" required>
+                </div>
+                <button type="submit" class="btn-track" id="btn-submit-track">
+                    <span class="material-symbols-outlined">map</span>
+                    Track Now
+                </button>
+            </form>
+            <div id="loader" class="loader"></div>
+            <div id="error-box" class="error-msg"></div>
+        </div>
+
+        <!-- Result Section -->
+        <div id="results-wrapper">
+            <!-- Order Overview Banner -->
+            <div class="overview-card">
+                <div class="overview-id-box">
+                    <h2 id="disp-order-id">#ZNV-XXXXXX <button class="btn-copy" onclick="copyOrderId()"
+                            title="Copy ID"><span class="material-symbols-outlined"
+                                style="font-size: 1.2rem;">content_copy</span></button></h2>
+                    <p id="disp-order-date" style="color: var(--text-muted); font-size: 0.95rem;">Placed on Oct 24, 2026
+                        • 12:45 PM</p>
+                </div>
+                <div id="status-badge-container">
+                    <!-- Dynamic Badge -->
+                </div>
+            </div>
+
+            <!-- Visual Tracker -->
+            <div class="tracker-container">
+                <div class="tracker-line-bg"></div>
+                <div class="tracker-line-fill" id="progress-fill"></div>
+                <div class="tracker-steps">
+                    <div class="step" id="step-Processing">
+                        <div class="step-icon"><span class="material-symbols-outlined">shopping_cart</span></div>
+                        <span class="step-label">Order Placed</span>
+                    </div>
+                    <div class="step" id="step-Confirmed">
+                        <div class="step-icon"><span class="material-symbols-outlined">verified</span></div>
+                        <span class="step-label">Confirmed</span>
+                    </div>
+                    <div class="step" id="step-Shipped">
+                        <div class="step-icon"><span class="material-symbols-outlined">local_shipping</span></div>
+                        <span class="step-label">Shipped</span>
+                    </div>
+                    <div class="step" id="step-Out-for-Delivery">
+                        <div class="step-icon"><span class="material-symbols-outlined">delivery_dining</span></div>
+                        <span class="step-label">Out for Delivery</span>
+                    </div>
+                    <div class="step" id="step-Delivered">
+                        <div class="step-icon"><span class="material-symbols-outlined">package_2</span></div>
+                        <span class="step-label">Delivered</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Details Section -->
+            <div class="detail-grid">
+                <!-- Items Card -->
+                <div class="card">
+                    <h3><span class="material-symbols-outlined">package</span> Items In Package</h3>
+                    <div id="items-list">
+                        <!-- Dynamic Items Injected Here -->
+                    </div>
+
+                    <div class="pricing-box">
+                        <div class="price-row"><span class="price-label">Subtotal</span><span id="price-sub"
+                                class="price-val">Rs. 0</span></div>
+                        <div class="price-row"><span class="price-label">Shipping Cost</span><span class="price-val"
+                                style="color: var(--primary);">FREE</span></div>
+                        <div class="price-row price-total"><span>Total Amount</span><span id="price-grand">Rs. 0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Shipping & Payment Column -->
+                <div style="display: flex; flex-direction: column; gap: 2rem;">
+                    <!-- Estimation -->
+                    <div class="est-card">
+                        <span class="material-symbols-outlined"
+                            style="font-size: 2.5rem; color: var(--gold);">schedule</span>
+                        <div>
+                            <span class="info-label">Estimated Delivery</span>
+                            <span class="info-val" id="est-date">2 – 4 Working Days</span>
+                        </div>
+                    </div>
+
+                    <!-- Payment & Customer info -->
+                    <div class="card">
+                        <h3><span class="material-symbols-outlined">info</span> Shipment Info</h3>
+
+                        <div class="info-section">
+                            <span class="info-label">Shipping To</span>
+                            <span class="info-val" id="ship-name">Shahana Ahmed</span>
+                            <span class="info-val" id="ship-address"
+                                style="font-weight: 400; display: block; font-size: 0.95rem; margin-top: 0.25rem;">House
+                                123, Street ABC, Karachi</span>
+                        </div>
+
+                        <div class="info-section">
+                            <span class="info-label">Payment Method</span>
+                            <span class="info-val" id="pay-method">Easypaisa</span>
+                            <span id="pay-status-pill"
+                                style="display: inline-block; padding: 0.2rem 0.6rem; border-radius: 4px; font-size: 0.75rem; font-weight: 700; margin-left: 0.5rem;">PAID</span>
+                        </div>
+
+                        <div class="info-section" id="trans-id-row" style="display: none;">
+                            <span class="info-label">Transaction ID</span>
+                            <span class="info-val" id="trans-id"
+                                style="font-family: monospace; font-size: 0.9rem;">#------------</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Support Section -->
+            <div class="support-card">
+                <h3>Need help with your order?</h3>
+                <p style="color: var(--text-muted); margin-bottom: 2rem;">Our logistics team is here to assist you 24/7.
+                </p>
+                <div style="display: flex; justify-content: center; flex-wrap: wrap;">
+                    <a href="https://wa.me/923352076682" target="_blank" class="btn-support btn-whatsapp">
+                        <span class="material-symbols-outlined">chat</span>
+                        Chat on WhatsApp
+                    </a>
+                    <a href="contact.html" class="btn-support"
+                        style="background: rgba(255,255,255,0.05); color: #fff; border: 1px solid var(--border-light);">
+                        <span class="material-symbols-outlined">mail</span>
+                        Contact Support
+                    </a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer Space -->
+    <div style="padding-bottom: 5rem;"></div>
+
+    <!-- Firebase & Custom Tracking Logic -->
+    <script type="module">
+        // Standard Firebase CDN Imports
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+        import { getFirestore, collection, query, where, getDocs } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyAgaMkvM_rrL_IUVz4TUiKTyOXoj9qg9IQ",
+            authDomain: "zenvyraherb.firebaseapp.com",
+            projectId: "zenvyraherb",
+            storageBucket: "zenvyraherb.firebasestorage.app",
+            messagingSenderId: "494496143605",
+            appId: "1:494496143605:web:57cbb96275ff82ccec8dbc",
+            measurementId: "G-1S7YJVL6HH"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        // UI Components
+        const resultsWrapper = document.getElementById('results-wrapper');
+        const errorBox = document.getElementById('error-box');
+        const loader = document.getElementById('loader');
+
+        // Helper: Phone Normalization
+        function normalizePhone(phone) {
+            if (!phone) return "";
+            phone = phone.toString().replace(/\s+/g, '').replace(/-/g, '');
+            if (phone.startsWith('03')) return '+92' + phone.slice(1);
+            if (phone.length === 10 && phone.startsWith('3')) return '+92' + phone;
+            return phone;
+        }
+
+        // Global function for ID Copying
+        window.copyOrderId = () => {
+            const el = document.getElementById('disp-order-id');
+            if (!el) return;
+            const id = el.innerText.split(' ')[0].replace('#', '').trim();
+            navigator.clipboard.writeText(id).then(() => {
+                alert("Order ID copied to clipboard!");
+            }).catch(() => {
+                // Fallback if clipboard API fails
+                const tempInput = document.createElement("input");
+                tempInput.value = id;
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                document.execCommand("copy");
+                document.body.removeChild(tempInput);
+                alert("Order ID copied to clipboard!");
+            });
+        };
+
+        // EXPOSED Global Search Function
+        window.performSearch = async function () {
+            const orderIdVal = document.getElementById('orderId').value?.trim().toUpperCase();
+            const phoneVal = document.getElementById('phoneNum').value?.trim();
+
+            if (!orderIdVal || !phoneVal) return;
+
+            const inputPhone = normalizePhone(phoneVal);
+
+            resultsWrapper.style.display = 'none';
+            errorBox.style.display = 'none';
+            loader.style.display = 'block';
+
+            try {
+                // Check and fix status display issues
+                const q = query(collection(db, "orders"), where("orderId", "==", orderIdVal));
+                let snap = await getDocs(q);
+
+                if (snap.empty) {
+                    const q2 = query(collection(db, "orders"), where("__name__", "==", orderIdVal.toLowerCase()));
+                    snap = await getDocs(q2);
+                }
+
+                if (snap.empty) {
+                    throw new Error("Order not found. Please double-check your Order ID and Phone Number.");
+                }
+
+                const order = snap.docs[0].data();
+                const storedPhone = normalizePhone(order.customer ? order.customer.phone : order.customerPhone);
+
+                if (storedPhone !== inputPhone) {
+                    throw new Error("Phone number mismatch. Please enter the number you used at checkout.");
+                }
+
+                renderOrder(order);
+                loader.style.display = 'none';
+                resultsWrapper.style.display = 'block';
+
+                setTimeout(() => {
+                    resultsWrapper.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }, 100);
+
+            } catch (err) {
+                console.error("Tracking Error:", err);
+                loader.style.display = 'none';
+                errorBox.textContent = err.message;
+                errorBox.style.display = 'block';
+            }
+        };
+
+        // Link everything together
+        document.getElementById('track-form')?.addEventListener('submit', (e) => {
+            e.preventDefault();
+            window.performSearch();
+            return false;
+        });
+
+        // URL Params Logic
+        const params = new URLSearchParams(window.location.search);
+        const urlId = params.get('id');
+        if (urlId && document.getElementById('orderId')) {
+            document.getElementById('orderId').value = urlId.toUpperCase();
+        }
+
+        function renderOrder(o) {
+            // ID & Date
+            const displayId = o.orderId || "ZEN-ORDER";
+            const orderIdTitle = document.getElementById('disp-order-id');
+            if (orderIdTitle) {
+                orderIdTitle.innerHTML = `#${displayId} <button class="btn-copy" onclick="copyOrderId()"><span class="material-symbols-outlined">content_copy</span></button>`;
+            }
+
+            let dateObj = new Date();
+            if (o.createdAt && o.createdAt.seconds) {
+                dateObj = new Date(o.createdAt.seconds * 1000);
+            }
+            const dateEl = document.getElementById('disp-order-date');
+            if (dateEl) {
+                dateEl.textContent = `Placed on ${dateObj.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })} • ${dateObj.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`;
+            }
+
+            // Status Badge
+            const status = o.status || 'Processing';
+            const badgeContainer = document.getElementById('status-badge-container');
+            if (badgeContainer) {
+                let badgeClass = 'badge-processing';
+                if (status === 'Shipped' || status === 'Out for Delivery') badgeClass = 'badge-shipped';
+                if (status === 'Delivered') badgeClass = 'badge-delivered';
+                badgeContainer.innerHTML = `<span class="status-badge ${badgeClass}"><span class="material-symbols-outlined" style="font-size:1rem;">radio_button_checked</span> ${status}</span>`;
+            }
+
+            // Customer Details
+            const customer = o.customer || { fullName: o.customerName || 'Customer' };
+            const ship = o.shipping || { address: o.customerAddress || o.address || 'N/A' };
+            const shipNameEl = document.getElementById('ship-name');
+            const shipAddrEl = document.getElementById('ship-address');
+            if (shipNameEl) shipNameEl.textContent = customer.fullName;
+            if (shipAddrEl) shipAddrEl.textContent = `${ship.address}${ship.city ? ', ' + ship.city : ''}${ship.province ? ', ' + ship.province : ''}`;
+
+            // Payment Section
+            const pay = o.payment || { method: o.paymentMethod || 'COD', status: 'pending' };
+            const payMethodEl = document.getElementById('pay-method');
+            if (payMethodEl) payMethodEl.textContent = pay.method.toUpperCase();
+
+            const payPill = document.getElementById('pay-status-pill');
+            if (payPill) {
+                const pStatus = (pay.status || 'pending').toLowerCase();
+                payPill.textContent = pStatus.toUpperCase();
+                payPill.style.background = pStatus === 'paid' ? 'rgba(17, 212, 147, 0.2)' : 'rgba(212, 175, 55, 0.2)';
+                payPill.style.color = pStatus === 'paid' ? 'var(--primary)' : 'var(--gold)';
+            }
+
+            const transRow = document.getElementById('trans-id-row');
+            if (transRow && pay.transactionId) {
+                transRow.style.display = 'block';
+                const transEl = document.getElementById('trans-id');
+                if (transEl) transEl.textContent = `#${pay.transactionId}`;
+            } else if (transRow) {
+                transRow.style.display = 'none';
+            }
+
+            // Pricing
+            const pricing = o.pricing || { subtotal: o.totalPrice || 0, total: o.totalPrice || 0 };
+            const subtotalEl = document.getElementById('price-sub');
+            const grandEl = document.getElementById('price-grand');
+            if (subtotalEl) subtotalEl.textContent = `Rs. ${parseFloat(pricing.subtotal).toLocaleString()}`;
+            if (grandEl) grandEl.textContent = `Rs. ${parseFloat(pricing.total).toLocaleString()}`;
+
+            // Items List
+            const itemsList = document.getElementById('items-list');
+            if (itemsList) {
+                itemsList.innerHTML = (o.items || []).map(i => `
+                    <div class="item-row">
+                        <img src="${i.image || 'assets/zenvyra_bottle.png'}" alt="product">
+                        <div class="item-info">
+                            <span class="item-name">${i.productName || i.name}</span>
+                            ${i.size ? `<span class="item-var">${i.size}</span>` : ''}
+                            <span class="item-qty">Quantity: ${i.quantity}</span>
+                        </div>
+                        <div class="item-price-total">Rs. ${(parseFloat(i.price) * i.quantity).toLocaleString()}</div>
+                    </div>
+                `).join('');
+            }
+
+            updateTracker(status);
+
+            // Expected Delivery
+            const estEl = document.getElementById('est-date');
+            if (estEl) {
+                if (status === 'Delivered') estEl.textContent = 'Order Delivered';
+                else if (status === 'Shipped' || status === 'Out for Delivery') estEl.textContent = 'Arriving Today / Tomorrow';
+                else estEl.textContent = '2 – 4 Working Days';
+            }
+        }
+
+        function updateTracker(status) {
+            const steps = ['processing', 'confirmed', 'shipped', 'out-for-delivery', 'delivered'];
+            const normalizedStatus = status.toLowerCase().replace(/\s+/g, '-');
+            const currentIdx = steps.indexOf(normalizedStatus);
+
+            const fill = document.getElementById('progress-fill');
+            const stepEls = [
+                document.getElementById('step-Processing'),
+                document.getElementById('step-Confirmed'),
+                document.getElementById('step-Shipped'),
+                document.getElementById('step-Out-for-Delivery'),
+                document.getElementById('step-Delivered')
+            ];
+
+            stepEls.forEach((el, idx) => {
+                if (!el) return;
+                el.classList.remove('active', 'completed');
+                const icon = el.querySelector('.material-symbols-outlined');
+
+                // Set default icons
+                const defIcons = ['shopping_cart', 'verified', 'local_shipping', 'delivery_dining', 'package_2'];
+                if (icon) icon.textContent = defIcons[idx];
+
+                if (idx < currentIdx) {
+                    el.classList.add('completed');
+                    if (icon) icon.textContent = 'check_circle';
+                } else if (idx === currentIdx) {
+                    el.classList.add('active');
+                }
+            });
+
+            const isMobile = window.innerWidth <= 900;
+            const progress = (currentIdx / (steps.length - 1)) * 100;
+            if (fill) {
+                if (isMobile) {
+                    fill.style.width = '4px';
+                    fill.style.height = `${progress}%`;
+                } else {
+                    fill.style.height = '4px';
+                    fill.style.width = `${progress * 0.8}%`;
+                }
+            }
+        }
+    </script>
+</body>
+</body>
+
+</html>

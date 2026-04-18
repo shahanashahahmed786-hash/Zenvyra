@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Get in touch with ZenvyraHerb. We’re here to assist you with any questions.">
+    <title>Contact Us | ZenvyraHerb Botanical Science</title>
+    <!-- Modern Font: Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    <!-- Material Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="style.css">
+
+    <!-- GSAP for Scroll Animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <!-- Three.js Import Map -->
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+            "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+        }
+    }
+    </script>
+</head>
+
+<body class="contact-page">
+    <!-- Abstract Background Effects -->
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+
+    <nav class="navbar" id="main-nav">
+        <div class="logo">
+            <a href="index.html"
+                style="text-decoration: none; color: inherit; display: flex; align-items: center; gap: 0.5rem;">
+                <span class="material-symbols-outlined">eco</span>
+                ZenvyraHerb
+            </a>
+        </div>
+        <div class="nav-links">
+            <a href="index.html" class="nav-item" data-nav-item="home">Home</a>
+            <a href="ingredients.html" class="nav-item" data-nav-item="ingredients">Ingredients</a>
+            <a href="index.html#science" class="nav-item" data-nav-item="science">Science</a>
+            <a href="shop.html" class="nav-item" data-nav-item="shop">Shop</a>
+            <a href="contact.html" class="nav-item" data-nav-item="contact">Contact</a>
+        </div>
+        <div class="nav-actions">
+            <button id="btn-cart" class="btn-icon" aria-label="Open Cart">
+                <span class="material-symbols-outlined">shopping_cart</span>
+            </button>
+            <button id="btn-mobile-menu" class="btn-icon">
+                <span class="material-symbols-outlined">menu</span>
+            </button>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Section 1 – Hero Section -->
+        <section class="contact-hero">
+            <div class="container">
+                <div class="contact-hero-content fade-in-up">
+                    <div class="badge">
+                        <span class="badge-dot"></span> 24/7 Support
+                    </div>
+                    <h1 class="hero-title">Get in <span class="text-gradient">Touch</span></h1>
+                    <p class="hero-desc" style="margin: 0 auto;">Have a question or need help? We’re here to assist you.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Contact Area -->
+        <section class="section-padding">
+            <div class="container">
+                <div class="contact-grid">
+
+                    <!-- Section 2 – Contact Form -->
+                    <div class="contact-form-container fade-in-up" style="animation-delay: 0.1s;">
+                        <h2 class="contact-form-title">Send a Message</h2>
+                        <p class="contact-form-subtitle">Fill out the form below and we'll get back to you shortly.</p>
+
+                        <form action="#" method="POST" id="contact-form">
+                            <div class="form-group">
+                                <label for="name">Full Name</label>
+                                <input type="text" id="name" name="name" required placeholder="John Doe">
+                                <div class="input-focus-line"></div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="email">Email Address</label>
+                                <input type="email" id="email" name="email" required placeholder="john@example.com">
+                                <div class="input-focus-line"></div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="subject">Subject</label>
+                                <input type="text" id="subject" name="subject" required
+                                    placeholder="How can we help you?">
+                                <div class="input-focus-line"></div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="message">Message</label>
+                                <textarea id="message" name="message" required
+                                    placeholder="Write your message here..."></textarea>
+                                <div class="input-focus-line"></div>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary btn-large"
+                                style="width: 100%; justify-content: center;">
+                                <span class="material-symbols-outlined">send</span> Send Message
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Section 3 – Contact Information -->
+                    <div class="contact-info-container fade-in-up" style="animation-delay: 0.2s;">
+                        <h2 class="contact-info-title">Contact Information</h2>
+                        <p class="contact-info-subtitle">Reach out to us directly through any of these channels.</p>
+
+                        <div class="contact-info-items">
+                            <div class="contact-info-item">
+                                <div class="contact-icon">
+                                    <span class="material-symbols-outlined">mail</span>
+                                </div>
+                                <div class="contact-details">
+                                    <h3>Email Support</h3>
+                                    <p>support@zenvyra.com</p>
+                                    <small>We typically reply within 24 hours.</small>
+                                </div>
+                            </div>
+
+                            <div class="contact-info-item">
+                                <div class="contact-icon">
+                                    <span class="material-symbols-outlined">call</span>
+                                </div>
+                                <div class="contact-details">
+                                    <h3>Phone Number</h3>
+                                    <p>+123 456 7890</p>
+                                    <small>Mon-Fri from 9am to 6pm EST.</small>
+                                </div>
+                            </div>
+
+                            <div class="contact-info-item">
+                                <div class="contact-icon">
+                                    <span class="material-symbols-outlined">location_on</span>
+                                </div>
+                                <div class="contact-details">
+                                    <h3>Headquarters</h3>
+                                    <p>New York, United States</p>
+                                    <small>123 Herbal Way, Suite 400</small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="contact-extra">
+                            <h3>Why Reach Out?</h3>
+                            <ul>
+                                <li>Expert consultation on hair care routines</li>
+                                <li>Information on ingredient sourcing</li>
+                                <li>Updates on your recent orders</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4 – Quick Help Section -->
+        <section class="quick-help section-padding">
+            <div class="container">
+                <div class="section-header fade-in-up">
+                    <h2 class="section-title">Need Quick <span class="text-accent">Help?</span></h2>
+                    <p class="section-subtitle" style="margin: 0 auto;">Select a category below to quickly find the
+                        answers you need or be directed to the right team.</p>
+                </div>
+
+                <div class="quick-help-cards">
+                    <!-- Card 1 -->
+                    <div class="help-card fade-in-up" style="animation-delay: 0.1s;">
+                        <div class="help-card-icon">
+                            <span class="material-symbols-outlined">local_shipping</span>
+                        </div>
+                        <h3>Order Support</h3>
+                        <p>Help with tracking orders, shipping issues, and delivery status.</p>
+                        <a href="#" class="help-card-link">Track Order <span
+                                class="material-symbols-outlined">arrow_forward</span></a>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div class="help-card fade-in-up" style="animation-delay: 0.2s;">
+                        <div class="help-card-icon">
+                            <span class="material-symbols-outlined">science</span>
+                        </div>
+                        <h3>Product Questions</h3>
+                        <p>Learn more about our botanical ingredients and optimal usage steps.</p>
+                        <a href="ingredients.html" class="help-card-link">View Ingredients <span
+                                class="material-symbols-outlined">arrow_forward</span></a>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div class="help-card fade-in-up" style="animation-delay: 0.3s;">
+                        <div class="help-card-icon">
+                            <span class="material-symbols-outlined">forum</span>
+                        </div>
+                        <h3>General Inquiry</h3>
+                        <p>Anything else you want to ask? Drop us a general message today.</p>
+                        <a href="#contact-form" class="help-card-link">Send Inquiry <span
+                                class="material-symbols-outlined">arrow_forward</span></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5 – Social Proof / Trust Line -->
+        <section class="trust-line section-padding">
+            <div class="container">
+                <div class="trust-content fade-in-up">
+                    <span class="material-symbols-outlined">verified_user</span>
+                    <h2>Dedicated to Your Care</h2>
+                    <p>We typically respond to all customer inquiries within 24 hours. Your hair health and satisfaction
+                        are our top priorities.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 6 – Mini CTA -->
+        <section class="contact-cta section-padding">
+            <div class="container">
+                <div class="cta-content fade-in-up">
+                    <h2 class="section-title">Start Your Hair Care <span class="text-gradient">Journey</span></h2>
+                    <p class="section-subtitle" style="margin: 0 auto 2rem;">Experience the power of our premium
+                        botanical ingredients.</p>
+                    <a href="shop.html" class="btn btn-primary btn-large" style="text-decoration: none;">
+                        <span class="material-symbols-outlined">shopping_bag</span> Shop Now
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content fade-in-up">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <span class="material-symbols-outlined">eco</span>
+                        ZenvyraHerb
+                    </div>
+                    <p style="margin-top: 1rem;">Botanical elegance redefined. Healing your hair with the finest natural
+                        ingredients from around the world.</p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-column">
+                        <h4>Shop</h4>
+                        <a href="shop.html">All Products</a>
+                        <a href="ingredients.html">Our Ingredients</a>
+                        <a href="index.html#science">The Science</a>
+                    </div>
+                    <div class="footer-column">
+                        <h4>About</h4>
+                        <a href="about.html#story">Our Story</a>
+                        <a href="about.html#sustainability">Sustainability</a>
+                        <a href="about.html#lab-results">Lab Results</a>
+                    </div>
+                    <div class="footer-column">
+                        <h4>Support</h4>
+                        <a href="contact.html">Contact Us</a>
+                        <a href="about.html#faq">FAQ</a>
+                        <a href="about.html#shipping">Shipping & Returns</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                &copy; 2026 ZenvyraHerb Lab. All rights reserved. | <a href="about.html#faq"
+                    style="color:var(--text-muted); text-decoration:none;">Privacy</a> | <a href="about.html#faq"
+                    style="color:var(--text-muted); text-decoration:none;">Terms</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="cart.js"></script>
+    <script type="module" src="main.js"></script>
+
+
+
+    <script type="module">
+        import { db, collection, addDoc, serverTimestamp } from "./firebase-config.js";
+
+        // Form submission behavior with Firestore
+        document.getElementById('contact-form')?.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btn = e.target.querySelector('button');
+            const originalText = btn.innerHTML;
+
+            // Collect Form Data
+            const formData = {
+                name: document.getElementById('name').value,
+                email: document.getElementById('email').value,
+                subject: document.getElementById('subject').value,
+                message: document.getElementById('message').value,
+                createdAt: serverTimestamp()
+            };
+
+            try {
+                // Switch button to loading
+                btn.innerHTML = '<span class="material-symbols-outlined">sync</span> Sending...';
+                btn.disabled = true;
+
+                // Send to Firebase
+                await addDoc(collection(db, "messages"), formData);
+
+                // Success Feedback
+                btn.innerHTML = '<span class="material-symbols-outlined">check_circle</span> Sent Successfully!';
+                btn.style.background = 'var(--gold)';
+                btn.style.color = 'var(--bg-dark)';
+                
+                setTimeout(() => {
+                    e.target.reset();
+                    btn.innerHTML = originalText;
+                    btn.style.background = '';
+                    btn.style.color = '';
+                    btn.disabled = false;
+                }, 4000);
+
+            } catch (err) {
+                console.error("Submission error:", err);
+                btn.innerHTML = 'Error! Try Again';
+                btn.disabled = false;
+            }
+        });
+    </script>
+</body>
+
+</html>

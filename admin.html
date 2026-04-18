@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | ZenvyraHerb</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="style.css">
+    <style>
+        :root {
+            --sidebar-width: 280px;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            display: flex;
+            min-height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        /* Login Screen */
+        #login-screen {
+            position: fixed;
+            inset: 0;
+            background: var(--bg-dark);
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .login-card {
+            background: var(--bg-panel);
+            padding: 3rem;
+            border-radius: 2rem;
+            border: 1px solid var(--border-light);
+            width: 100%;
+            max-width: 400px;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+            text-align: center;
+        }
+
+        .login-card h1 { margin-bottom: 2rem; font-size: 2rem; }
+
+        .form-group { margin-bottom: 1.5rem; text-align: left; }
+        .form-group label { display: block; margin-bottom: 0.5rem; color: var(--text-muted); font-size: 0.9rem; }
+        .form-group input {
+            width: 100%;
+            background: rgba(0,0,0,0.3);
+            border: 1px solid var(--border-light);
+            padding: 1rem;
+            border-radius: 0.75rem;
+            color: #fff;
+            outline: none;
+            transition: var(--transition);
+        }
+        .form-group input:focus { border-color: var(--primary); }
+
+        /* Admin Layout */
+        #admin-layout {
+            display: flex;
+            width: 100%;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.5s ease;
+        }
+
+        #admin-layout.authenticated {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: var(--sidebar-width);
+            background: rgba(13, 30, 22, 0.8);
+            backdrop-filter: blur(20px);
+            border-right: 1px solid var(--border-light);
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            height: 100vh;
+        }
+
+        .nav-btn {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 1.5rem;
+            border-radius: 1rem;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            cursor: pointer;
+            border: none;
+            background: transparent;
+            width: 100%;
+            text-align: left;
+        }
+
+        .nav-btn.active, .nav-btn:hover {
+            background: var(--primary-light);
+            color: var(--primary);
+        }
+
+        /* Content Area */
+        .admin-main {
+            flex: 1;
+            padding: 3rem;
+            overflow-y: auto;
+            height: 100vh;
+        }
+
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 3rem;
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .stat-card {
+            background: var(--bg-panel);
+            padding: 2rem;
+            border-radius: 1.5rem;
+            border: 1px solid var(--border-light);
+            text-align: center;
+        }
+
+        .stat-card .val { font-size: 2.5rem; font-weight: 800; color: var(--primary); display: block; }
+        .stat-card .label { color: var(--text-muted); font-weight: 600; text-transform: uppercase; font-size: 0.8rem; letter-spacing: 0.1em; }
+
+        /* Tables */
+        .content-section { display: none; }
+        .content-section.active { display: block; }
+        .data-table-container { background: var(--bg-panel); border-radius: 1.5rem; border: 1px solid var(--border-light); overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
+        table { width: 100%; border-collapse: collapse; }
+        th { background: rgba(17, 212, 147, 0.05); text-align: left; padding: 1.5rem; color: var(--primary); font-weight: 700; border-bottom: 1px solid var(--border-light); }
+        td { padding: 1.5rem; border-bottom: 1px solid rgba(255,255,255,0.03); font-size: 0.95rem; }
+
+        .status-pill { padding: 0.5rem 1rem; border-radius: 50px; font-size: 0.8rem; font-weight: 700; text-transform: uppercase; }
+        .status-pill.status-processing { background: rgba(212, 175, 55, 0.15); color: var(--gold); }
+        .status-pill.status-shipped { background: rgba(17, 212, 147, 0.15); color: var(--primary); }
+        .status-pill.status-delivered { background: #11d493; color: #08110c; }
+        
+        .status-pill.status-pending { background: rgba(212, 175, 55, 0.15); color: var(--gold); }
+        .status-pill.status-awaiting_verification { background: rgba(212, 175, 55, 0.2); color: #ffab1a; border: 1px dashed #ffab1a; animation: pulse 2s infinite; }
+        .status-pill.status-paid { background: #11d493; color: #08110c; }
+        .status-pill.status-approved { background: rgba(17, 212, 147, 0.15); color: var(--primary); }
+        .status-pill.status-rejected { background: rgba(255, 77, 77, 0.1); color: #ff4d4d; }
+        
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.6; }
+            100% { opacity: 1; }
+        }
+
+        /* Image Viewer Modal */
+        #image-viewer-modal {
+            position: fixed; inset: 0; background: rgba(0,0,0,0.95); backdrop-filter: blur(15px);
+            z-index: 20000; display: none; align-items: center; justify-content: center;
+            opacity: 0; transition: all 0.3s ease;
+        }
+        #image-viewer-modal.active { display: flex; opacity: 1; }
+        #full-proof-img { max-width: 90%; max-height: 85vh; border-radius: 1rem; box-shadow: 0 0 50px rgba(0,0,0,1); border: 2px solid var(--primary); }
+        .btn-close-viewer { position: absolute; top: 2rem; right: 2rem; background: var(--primary); color: #000; border: none; padding: 0.75rem; border-radius: 50%; cursor: pointer; display: flex; }
+
+        .hidden { display: none !important; }
+
+        /* Review Moderation UI */
+        .filter-tabs { display: flex; gap: 1rem; margin-bottom: 2rem; background: rgba(255,255,255,0.03); padding: 0.5rem; border-radius: 1rem; width: fit-content; }
+        .filter-tab { padding: 0.6rem 1.2rem; border-radius: 0.75rem; cursor: pointer; font-size: 0.85rem; font-weight: 600; color: var(--text-muted); }
+        .filter-tab.active { background: var(--primary); color: #08110c; }
+
+        .btn-action { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 8px; border: none; cursor: pointer; transition: all 0.2s ease; margin-right: 0.5rem; }
+        .btn-approve { background: rgba(17, 212, 147, 0.2); color: var(--primary); }
+        .btn-approve:hover { background: var(--primary); color: #08110c; }
+        .btn-reject { background: rgba(255, 77, 77, 0.1); color: #ff4d4d; }
+        .btn-reject:hover { background: #ff4d4d; color: #fff; }
+        .btn-delete { background: rgba(255, 255, 255, 0.05); color: #fff; }
+        .btn-delete:hover { background: rgba(255,255,255,0.15); }
+
+        /* Shared Drawer Styling */
+        .order-drawer, #order-detail-drawer {
+            position: fixed; top: 0; right: -100%; width: 100%; max-width: 500px; height: 100vh;
+            background: rgba(13, 30, 22, 0.98); backdrop-filter: blur(30px); z-index: 10001;
+            box-shadow: -20px 0 50px rgba(0,0,0,0.5); transition: right 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex; flex-direction: column; border-left: 1px solid var(--border-light);
+        }
+        .order-drawer.active, #order-detail-drawer.active { right: 0; }
+        .drawer-header { padding: 2rem; border-bottom: 1px solid var(--border-light); display: flex; justify-content: space-between; align-items: center; }
+        .drawer-content { flex: 1; padding: 2rem; overflow-y: auto; display: flex; flex-direction: column; gap: 2rem; }
+        .drawer-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.6); backdrop-filter: blur(4px); z-index: 10000; opacity: 0; visibility: hidden; transition: all 0.3s ease; }
+        .drawer-backdrop.active { opacity: 1; visibility: visible; }
+        .btn-close-drawer { background: rgba(255,255,255,0.1); border: none; color: #fff; width: 40px; height: 40px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+        .drawer-close { background: none; border: none; color: #fff; cursor: pointer; display: flex; }
+
+        .detail-card { background: rgba(255,255,255,0.03); border: 1px solid var(--border-light); border-radius: 1.5rem; padding: 1.5rem; }
+        .detail-card h3 { display: flex; align-items: center; gap: 0.75rem; font-size: 1rem; color: var(--primary); margin-bottom: 1.25rem; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 0.75rem; }
+        .detail-row { display: flex; justify-content: space-between; margin-bottom: 1rem; font-size: 0.9rem; }
+        .detail-label { color: var(--text-muted); }
+        .detail-value { font-weight: 500; text-align: right; max-width: 60%; }
+
+        tr.clickable { cursor: pointer; transition: background 0.2s ease; }
+        tr.clickable:hover { background: rgba(17, 212, 147, 0.08); }
+        select.status-select { background: var(--bg-dark); color: #fff; border: 1px solid var(--border-light); padding: 0.5rem 1rem; border-radius: 0.75rem; width: 100%; outline: none; }
+
+        @media (max-width: 968px) {
+            :root { --sidebar-width: 260px; }
+            body { overflow-x: hidden; overflow-y: auto; }
+            #admin-layout { flex-direction: column; }
+            
+            .sidebar {
+                position: fixed;
+                left: -100%;
+                top: 0;
+                z-index: 10005;
+                transition: left 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+                box-shadow: 20px 0 50px rgba(0,0,0,0.5);
+                width: 280px;
+                background: #0d1e16;
+            }
+            .sidebar.active { left: 0; }
+            
+            .admin-main {
+                padding: 5.5rem 1rem 3rem;
+                width: 100%;
+            }
+            
+            .mobile-header {
+                display: flex !important;
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                padding: 1rem 1.5rem;
+                background: rgba(13, 30, 22, 0.95);
+                backdrop-filter: blur(15px);
+                z-index: 10002;
+                border-bottom: 1px solid var(--border-light);
+                justify-content: space-between;
+                align-items: center;
+            }
+            
+            .sidebar-overlay {
+                position: fixed;
+                inset: 0;
+                background: rgba(0,0,0,0.6);
+                backdrop-filter: blur(5px);
+                z-index: 10004;
+                display: none;
+                opacity: 0;
+                transition: opacity 0.3s ease;
+            }
+            .sidebar-overlay.active { display: block; opacity: 1; }
+            
+            .stats-grid { grid-template-columns: 1fr; gap: 1rem; }
+            .stat-card { padding: 1.5rem; }
+            .data-table-container { 
+                margin: 0 -0.5rem;
+                border-radius: 1rem;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+            table { min-width: 700px; }
+            .admin-header h1 { font-size: 1.75rem; }
+        }
+
+        .mobile-header { display: none; }
+        .sidebar-close-btn { 
+            position: absolute; 
+            top: 1.5rem; 
+            right: 1rem; 
+            color: var(--text-muted); 
+            background: none; 
+            border: none; 
+            display: none; 
+        }
+        @media (max-width: 968px) { .sidebar-close-btn { display: block; } }
+
+        @media (max-width: 600px) {
+            #order-detail-drawer { max-width: 100%; border-left: none; }
+            .login-card { padding: 2rem; width: 92%; }
+        }
+
+        /* Toggle Switch */
+        .switch { position: relative; display: inline-block; width: 50px; height: 26px; }
+        .switch input { opacity: 0; width: 0; height: 0; }
+        .slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: rgba(255,255,255,0.1); transition: .4s; border-radius: 34px; }
+        .slider:before { position: absolute; content: ""; height: 18px; width: 18px; left: 4px; bottom: 4px; background-color: white; transition: .4s; border-radius: 50%; }
+        input:checked + .slider { background-color: var(--primary); }
+        input:focus + .slider { box-shadow: 0 0 1px var(--primary); }
+        input:checked + .slider:before { transform: translateX(24px); }
+    </style>
+</head>
+
+<body>
+    <!-- Login Screen -->
+    <div id="login-screen">
+        <div class="login-card">
+            <h1>Admin Login</h1>
+            <form id="login-form">
+                <div class="form-group"><label>Email</label><input type="email" id="login-email" required></div>
+                <div class="form-group"><label>Password</label><input type="password" id="login-password" required></div>
+                <button type="submit" class="btn btn-primary" style="width:100%; justify-content: center;">Login</button>
+                <p id="login-error" style="color: #ff4d4d; margin-top: 1rem;" class="hidden">Invalid credentials.</p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Sidebar Overlay -->
+    <div class="sidebar-overlay" id="sidebar-overlay" onclick="toggleSidebar()"></div>
+
+    <!-- Mobile Header -->
+    <div class="mobile-header" id="mobile-header">
+        <button onclick="toggleSidebar()" style="background:none; border:none; color:#fff; display:flex; align-items:center;">
+            <span class="material-symbols-outlined" style="font-size:2rem;">menu</span>
+        </button>
+        <div class="logo" style="margin:0; font-size:1.1rem;"><span class="material-symbols-outlined" style="color:var(--primary); font-size:1.3rem;">eco</span> Zenvyra Admin</div>
+        <div style="width: 32px;"></div> <!-- Spacer -->
+    </div>
+
+    <!-- Layout -->
+    <div id="admin-layout">
+        <aside class="sidebar" id="sidebar">
+            <button class="sidebar-close-btn" onclick="toggleSidebar()">
+                <span class="material-symbols-outlined">close</span>
+            </button>
+            <div class="logo"><span class="material-symbols-outlined" style="color:var(--primary);">eco</span> Zenvyra Admin</div>
+            <nav style="flex: 1;" id="sidebar-nav">
+                <button class="nav-btn active" data-section="overview"><span class="material-symbols-outlined">dashboard</span> Overview</button>
+                <button class="nav-btn" data-section="orders"><span class="material-symbols-outlined">shopping_cart</span> Orders</button>
+                <button class="nav-btn" data-section="messages"><span class="material-symbols-outlined">mail</span> Messages</button>
+                <button class="nav-btn" data-section="reviews"><span class="material-symbols-outlined">reviews</span> Reviews</button>
+                <button class="nav-btn" data-section="products"><span class="material-symbols-outlined">inventory_2</span> Products</button>
+                <button class="nav-btn" data-section="coupons"><span class="material-symbols-outlined">confirmation_number</span> Coupons</button>
+                <button class="nav-btn" data-section="delivery"><span class="material-symbols-outlined">local_shipping</span> Delivery Settings</button>
+            </nav>
+            <button class="nav-btn" id="btn-logout" style="margin-top: auto; color: #ff4d4d;"><span class="material-symbols-outlined">logout</span> Logout</button>
+        </aside>
+
+        <main class="admin-main">
+            <div class="admin-header"><h1 id="page-title">Overview</h1><p id="admin-user"></p></div>
+
+            <!-- Sections -->
+            <section id="section-overview" class="content-section active">
+                <div class="stats-grid">
+                    <div class="stat-card"><span class="val" id="stat-orders">0</span><span class="label">Orders</span></div>
+                    <div class="stat-card"><span class="val" id="stat-messages">0</span><span class="label">Messages</span></div>
+                    <div class="stat-card"><span class="val" id="stat-reviews">0</span><span class="label">Reviews</span></div>
+                </div>
+            </section>
+
+            <section id="section-orders" class="content-section">
+                <div class="bulk-actions" id="bulk-orders" style="display:none;">
+                    <span class="selected-count">0 items selected</span>
+                    <button class="btn btn-delete-bulk" onclick="bulkDelete('orders')">Delete Selected</button>
+                </div>
+                <div class="data-table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th><input type="checkbox" id="select-all-orders" onclick="toggleSelectAll('orders')"></th>
+                                <th>Order ID</th><th>Customer</th><th>Product</th><th>Qty</th><th>Price</th><th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="orders-table-body"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="section-messages" class="content-section">
+                <div class="bulk-actions" id="bulk-messages" style="display:none;">
+                    <span class="selected-count">0 items selected</span>
+                    <button class="btn btn-delete-bulk" onclick="bulkDelete('messages')">Delete Selected</button>
+                </div>
+                <div class="data-table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th><input type="checkbox" id="select-all-messages" onclick="toggleSelectAll('messages')"></th>
+                                <th>Name</th><th>Email</th><th>Subject</th><th>Message</th><th>Date</th>
+                            </tr>
+                        </thead>
+                        <tbody id="messages-table-body"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="section-reviews" class="content-section">
+                <!-- Review moderation content... -->
+                <div class="filter-tabs">
+                    <div class="filter-tab active" onclick="filterReviews('all')">All</div>
+                    <div class="filter-tab" onclick="filterReviews('pending')">Pending</div>
+                    <div class="filter-tab" onclick="filterReviews('approved')">Approved</div>
+                    <div class="filter-tab" onclick="filterReviews('rejected')">Rejected</div>
+                </div>
+                <div class="bulk-actions" id="bulk-reviews" style="display:none;">
+                    <span class="selected-count">0 items selected</span>
+                    <button class="btn btn-delete-bulk" onclick="bulkDelete('reviews')">Delete Selected</button>
+                </div>
+                <div class="data-table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th><input type="checkbox" id="select-all-reviews" onclick="toggleSelectAll('reviews')"></th>
+                                <th>Customer</th><th>Rating</th><th>Review</th><th>Status</th><th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="reviews-table-body"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="section-coupons" class="content-section">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                    <div class="bulk-actions" id="bulk-coupons" style="display:none; margin:0;">
+                        <span class="selected-count">0 items selected</span>
+                        <button class="btn btn-delete-bulk" onclick="bulkDelete('coupons')">Delete Selected</button>
+                    </div>
+                    <button class="btn btn-primary" onclick="openCouponDrawer()">
+                        <span class="material-symbols-outlined">add</span> Create New Coupon
+                    </button>
+                </div>
+                <div class="data-table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th><input type="checkbox" id="select-all-coupons" onclick="toggleSelectAll('coupons')"></th>
+                                <th>Code</th>
+                                <th>Discount</th>
+                                <th>Min. Order</th>
+                                <th>Expiry</th>
+                                <th>Usage</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="coupons-table-body"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="section-products" class="content-section">
+                <div class="data-table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Image</th>
+                                <th>Product Name</th>
+                                <th>Variants</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="products-table-body">
+                            <!-- Hardcoded for now but will be populated by JS -->
+                            <tr>
+                                <td><img src="assets/zenvyra_bottle.png" alt="Shampoo" style="width:50px; border-radius:8px;"></td>
+                                <td><strong>ZenvyraHerb Herbal Shampoo</strong></td>
+                                <td id="shampoo-variants-summary">Loading...</td>
+                                <td>
+                                    <button class="btn btn-primary" onclick="openProductDrawer('shampoo-premium')" style="padding: 0.5rem 1rem; font-size: 0.85rem;">Edit Variants</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="section-delivery" class="content-section">
+                <div class="data-table-container" style="padding: 2.5rem; max-width: 800px;">
+                    <h2 style="color: var(--primary); margin-bottom: 2rem; display: flex; align-items: center; gap: 0.75rem;">
+                        <span class="material-symbols-outlined">settings</span> Configure Delivery Charges
+                    </h2>
+                    
+                    <form id="delivery-settings-form">
+                        <!-- Free Delivery Toggle -->
+                        <div class="detail-card" style="margin-bottom: 2rem;">
+                            <div style="display: flex; justify-content: space-between; align-items: center;">
+                                <div>
+                                    <h3 style="margin-bottom: 0.25rem; border: none; padding: 0;">Free Delivery (Store-wide)</h3>
+                                    <p style="font-size: 0.85rem; color: var(--text-muted);">Enable to offer free shipping on all orders regardless of amount.</p>
+                                </div>
+                                <label class="switch">
+                                    <input type="checkbox" id="delivery-free-toggle">
+                                    <span class="slider round"></span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Flat Fee -->
+                        <div class="detail-card" style="margin-bottom: 2rem;">
+                            <h3 style="border: none; padding: 0; margin-bottom: 1.5rem;">Standard Flat Delivery Fee</h3>
+                            <div class="form-group">
+                                <label>Delivery Fee (PKR Amount)</label>
+                                <input type="number" id="delivery-flat-fee" placeholder="e.g., 200">
+                            </div>
+                        </div>
+
+                        <!-- Conditional Free Delivery -->
+                        <div class="detail-card" style="margin-bottom: 2rem;">
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                                <div>
+                                    <h3 style="margin-bottom: 0.25rem; border: none; padding: 0;">Conditional Free Delivery</h3>
+                                    <p style="font-size: 0.85rem; color: var(--text-muted);">Offer free delivery when order total exceeds a specific amount.</p>
+                                </div>
+                                <label class="switch">
+                                    <input type="checkbox" id="delivery-conditional-toggle">
+                                    <span class="slider round"></span>
+                                </label>
+                            </div>
+                            <div class="form-group">
+                                <label>Minimum Order Amount for Free Delivery (PKR)</label>
+                                <input type="number" id="delivery-min-amount" placeholder="e.g., 3000">
+                            </div>
+                        </div>
+
+                        <!-- City Based Charges -->
+                        <div class="detail-card" style="margin-bottom: 2rem;">
+                            <h3 style="border: none; padding: 0; margin-bottom: 1.5rem;">City-Based Differential Charges</h3>
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+                                <div class="form-group">
+                                    <label>Major Cities Fee (KHI, LHE, ISB)</label>
+                                    <input type="number" id="delivery-major-cities-fee" placeholder="e.g., 150">
+                                </div>
+                                <div class="form-group">
+                                    <label>Other Cities Fee</label>
+                                    <input type="number" id="delivery-other-cities-fee" placeholder="e.g., 250">
+                                </div>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center; height: 3.5rem; font-size: 1.1rem; border-radius: 1rem;">
+                            <span class="material-symbols-outlined">save</span> Save Delivery Settings
+                        </button>
+                        <p id="delivery-save-status" style="text-align: center; margin-top: 1rem; font-size: 0.9rem; color: var(--primary);" class="hidden">Settings saved successfully!</p>
+                    </form>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Product Drawer -->
+    <div class="drawer-backdrop" id="product-drawer-backdrop" onclick="closeProductDrawer()"></div>
+    <div class="order-drawer" id="product-detail-drawer" style="max-width: 500px;">
+        <div class="drawer-header">
+            <h2 id="edit-product-name">Edit Variants</h2>
+            <button class="drawer-close" onclick="closeProductDrawer()"><span class="material-symbols-outlined">close</span></button>
+        </div>
+        <div class="drawer-content" id="product-drawer-body" style="padding: 2rem;">
+            <div id="variants-container">
+                <!-- Variants will be listed here -->
+            </div>
+            
+            <div style="margin-top: 2rem; padding-top: 2rem; border-top: 1px solid var(--border-light);">
+                <h4 style="margin-bottom: 1rem; color: var(--primary); display: flex; align-items: center; gap: 0.5rem;">
+                    <span class="material-symbols-outlined">add_circle</span> Add New Variant
+                </h4>
+                
+                <div class="form-group">
+                    <label>Size (e.g. 100ml)</label>
+                    <input type="text" id="new-variant-size" placeholder="100ml">
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                    <div class="form-group">
+                        <label>Regular Price (Rs.)</label>
+                        <input type="number" id="new-variant-regular-price" placeholder="1000">
+                    </div>
+                    <div class="form-group">
+                        <label>Sale Price (Rs.)</label>
+                        <input type="number" id="new-variant-sale-price" placeholder="800">
+                    </div>
+                </div>
+
+                <div class="detail-card" style="display: flex; justify-content: space-between; align-items: center; padding: 1rem; margin-bottom: 1.5rem;">
+                    <div>
+                        <strong style="display: block; font-size: 0.9rem;">Enable Sale</strong>
+                        <small style="color: var(--text-muted); font-size: 0.75rem;">Prices will reflect instantly</small>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" id="new-variant-on-sale">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+
+                <div id="pricing-preview" class="detail-card" style="background: rgba(17, 212, 147, 0.05); border-color: var(--primary-light); margin-bottom: 1.5rem; display: none;">
+                    <h5 style="color: var(--primary); margin-bottom: 0.5rem; font-size: 0.8rem; text-transform: uppercase;">Preview Display</h5>
+                    <div style="display: flex; align-items: baseline; gap: 0.5rem;">
+                        <span id="preview-sale-price" style="font-size: 1.25rem; font-weight: 800; color: var(--text-main);">Rs. 800</span>
+                        <span id="preview-regular-price" style="font-size: 0.9rem; text-decoration: line-through; color: var(--text-muted);">Rs. 1,000</span>
+                        <span id="preview-discount-badge" class="status-pill status-shipped" style="font-size: 0.7rem; padding: 0.2rem 0.5rem;">20% OFF</span>
+                    </div>
+                    <p id="preview-savings" style="font-size: 0.75rem; color: var(--primary); margin-top: 0.25rem;">You save Rs. 200</p>
+                </div>
+
+                <button class="btn btn-primary" onclick="addVariantToUI()" style="width: 100%; justify-content: center;">
+                    <span class="material-symbols-outlined">add</span> Add to List
+                </button>
+            </div>
+
+            <div style="margin-top: 2rem;">
+                <button class="btn btn-primary" onclick="saveProductVariants()" style="width: 100%; justify-content: center; height: 3.5rem; font-size: 1.1rem; border-radius: 1rem;">
+                    <span class="material-symbols-outlined">save</span> Save All Changes
+                </button>
+                <p id="product-save-status" style="text-align: center; margin-top: 1rem; font-size: 0.9rem; color: var(--primary);" class="hidden">Product updated successfully!</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Coupon Drawer -->
+    <div class="drawer-backdrop" id="coupon-drawer-backdrop" onclick="closeCouponDrawer()"></div>
+    <div class="order-drawer" id="coupon-detail-drawer" style="max-width: 500px;">
+        <div class="drawer-header">
+            <h2 id="coupon-drawer-title">Create Coupon</h2>
+            <button class="drawer-close" onclick="closeCouponDrawer()"><span class="material-symbols-outlined">close</span></button>
+        </div>
+        <div class="drawer-content" style="padding: 2.5rem;">
+            <div class="form-group">
+                <label>Coupon Code</label>
+                <input type="text" id="coupon-code" placeholder="SAVE20" style="text-transform: uppercase; font-weight: 800; font-size: 1.1rem; letter-spacing: 1px;">
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+                <div class="form-group">
+                    <label>Discount Type</label>
+                    <select id="coupon-type" class="status-select">
+                        <option value="percentage">Percentage (%)</option>
+                        <option value="fixed">Fixed Amount (Rs)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Value</label>
+                    <input type="number" id="coupon-value" placeholder="20">
+                </div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+                <div class="form-group">
+                    <label>Min. Order Amount</label>
+                    <input type="number" id="coupon-min-order" placeholder="0">
+                </div>
+                <div class="form-group">
+                    <label>Usage Limit</label>
+                    <input type="number" id="coupon-usage-limit" placeholder="Unlimited">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Expiry Date</label>
+                <input type="date" id="coupon-expiry" class="status-select" style="font-family: inherit;">
+            </div>
+
+            <div class="detail-card" style="display: flex; justify-content: space-between; align-items: center; padding: 1.25rem;">
+                <div>
+                    <strong style="display: block;">Active Status</strong>
+                    <small style="color: var(--text-muted);">Enable or disable this coupon</small>
+                </div>
+                <label class="switch">
+                    <input type="checkbox" id="coupon-active" checked>
+                    <span class="slider"></span>
+                </label>
+            </div>
+
+            <div style="margin-top: 2rem;">
+                <button class="btn btn-primary" onclick="saveCoupon()" style="width: 100%; justify-content: center; height: 3.5rem; font-size: 1.1rem; border-radius: 1rem;">
+                    <span class="material-symbols-outlined">save</span> <span id="coupon-save-btn-text">Create Coupon</span>
+                </button>
+                <p id="coupon-save-status" style="text-align: center; margin-top: 1rem; font-size: 0.9rem; color: var(--primary);" class="hidden">Operation successful!</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Order Detail Drawer -->
+    <div class="order-drawer" id="order-detail-drawer">
+        <div class="drawer-header"><div><h2 id="detail-order-id">#-----</h2><small id="detail-order-date"></small></div><button class="btn-close-drawer" onclick="closeOrderDrawer()">&times;</button></div>
+        <div class="drawer-content" id="drawer-content-body"></div>
+    </div>
+
+    <!-- Image Viewer Modal -->
+    <div id="image-viewer-modal" onclick="closeImageViewer()">
+        <button class="btn-close-viewer" onclick="closeImageViewer()"><span class="material-symbols-outlined" style="font-weight:800;">close</span></button>
+        <img id="full-proof-img" src="" alt="Payment Proof" onclick="event.stopPropagation()">
+    </div>
+
+    <script>
+        // Inline Mobile Toggler Logic
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('sidebar-overlay');
+            sidebar.classList.toggle('active');
+            overlay.classList.toggle('active');
+        }
+
+        // Close sidebar when clicking nav links on mobile
+        document.getElementById('sidebar-nav').addEventListener('click', (e) => {
+            if(window.innerWidth <= 968 && (e.target.classList.contains('nav-btn') || e.target.closest('.nav-btn'))) {
+                toggleSidebar();
+            }
+        });
+    </script>
+    <script type="module" src="admin.js"></script>
+</body>
+</html>

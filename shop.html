@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Shop ZenvyraHerb Herbal Shampoo. A premium blend of ancient botanical wisdom and modern science.">
+    <title>Shop | ZenvyraHerb Botanical Elegance</title>
+    <!-- Modern Font: Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    <!-- Material Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Three.js Import Map -->
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+            "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+        }
+    }
+    </script>
+
+    <style>
+        /* Minimalist & Premium Shop Page Styles */
+        .shop-minimal-page {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            overflow-x: hidden;
+        }
+
+        /* Ambient Background Shadows */
+        .ambient-glow {
+            position: fixed;
+            width: 80vw;
+            height: 80vw;
+            background: radial-gradient(circle, rgba(17, 212, 147, 0.03) 0%, transparent 70%);
+            top: -20%;
+            left: -10%;
+            pointer-events: none;
+            z-index: 0;
+            filter: blur(100px);
+        }
+
+        .ambient-glow-2 {
+            top: auto;
+            bottom: -20%;
+            left: auto;
+            right: -10%;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.02) 0%, transparent 70%);
+        }
+
+        /* Section Layout */
+        .shop-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 5%;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Header Section */
+        .shop-header {
+            padding: 12rem 0 6rem;
+            text-align: center;
+        }
+
+        .shop-header h1 {
+            font-size: clamp(3rem, 7vw, 4.5rem);
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, #fff, #a0b8af);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .shop-header p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* Product Grid / Main Card */
+        .product-focus-grid {
+            display: flex;
+            justify-content: center;
+            padding: 2rem 0 8rem;
+        }
+
+        .premium-product-card {
+            background: rgba(13, 30, 22, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 2.5rem;
+            padding: 3rem;
+            max-width: 450px;
+            width: 100%;
+            text-align: center;
+            backdrop-filter: blur(20px);
+            transition: all 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4);
+        }
+
+        .premium-product-card:hover {
+            transform: translateY(-15px);
+            border-color: rgba(17, 212, 147, 0.2);
+            background: rgba(13, 30, 22, 0.6);
+            box-shadow: 0 40px 80px rgba(0, 0, 0, 0.5), 0 0 20px rgba(17, 212, 147, 0.05);
+        }
+
+        .product-image-box {
+            position: relative;
+            margin-bottom: 2.5rem;
+            padding: 2rem;
+            background: radial-gradient(circle, rgba(17, 212, 147, 0.05) 0%, transparent 100%);
+            border-radius: 2rem;
+        }
+
+        .product-image-box img {
+            width: 100%;
+            height: auto;
+            max-width: 250px;
+            filter: drop-shadow(0 20px 30px rgba(0, 0, 0, 0.4));
+            transition: transform 0.6s ease;
+        }
+
+        .premium-product-card:hover .product-image-box img {
+            transform: scale(1.08) rotate(3deg);
+        }
+
+        .product-name {
+            font-size: 2rem;
+            margin-bottom: 0.75rem;
+            color: #fff;
+        }
+
+        .product-short-desc {
+            font-size: 1rem;
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+            line-height: 1.5;
+        }
+
+        .product-rating {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .stars {
+            color: var(--gold);
+            font-size: 1.1rem;
+        }
+
+        .review-count {
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.4);
+            font-weight: 500;
+        }
+
+        .product-price-tag {
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: var(--text-main);
+            margin-bottom: 2.5rem;
+            display: flex;
+            align-items: baseline;
+            justify-content: center;
+            gap: 0.75rem;
+        }
+
+        .price-regular {
+            text-decoration: line-through;
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            font-weight: 400;
+        }
+
+        .price-sale {
+            color: var(--gold);
+        }
+
+        .discount-badge {
+            position: absolute;
+            top: 2rem;
+            right: 2rem;
+            background: var(--primary);
+            color: var(--bg-dark);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-weight: 800;
+            font-size: 0.85rem;
+            box-shadow: 0 10px 20px rgba(17, 212, 147, 0.3);
+            z-index: 5;
+            animation: badge-pop 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes badge-pop {
+            0% { transform: scale(0); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .card-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .btn-pdp {
+            background: var(--primary);
+            color: var(--bg-dark);
+            text-decoration: none;
+            padding: 1.1rem;
+            border-radius: 12px;
+            font-weight: 800;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 20px rgba(17, 212, 147, 0.2);
+        }
+
+        .btn-pdp:hover {
+            background: #fff;
+            transform: translateY(-2px);
+            box-shadow: 0 15px 30px rgba(17, 212, 147, 0.3);
+        }
+
+        .btn-atc {
+            background: rgba(255, 255, 255, 0.05);
+            color: #fff;
+            padding: 1rem;
+            border-radius: 12px;
+            font-weight: 700;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-atc:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+
+        /* Trust Badges */
+        .trust-section {
+            padding: 4rem 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .trust-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            text-align: center;
+        }
+
+        .trust-badge {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .trust-badge span {
+            font-size: 1.5rem;
+            color: var(--primary);
+            background: rgba(17, 212, 147, 0.1);
+            padding: 1rem;
+            border-radius: 50%;
+        }
+
+        .trust-badge p {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #a0b8af;
+            letter-spacing: 0.02em;
+        }
+
+        /* Testimonials */
+        .reviews-highlight {
+            padding: 8rem 0;
+            text-align: center;
+        }
+
+        .reviews-grid-mini {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .review-snip {
+            padding: 2.5rem;
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 1.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            transition: all 0.3s ease;
+        }
+
+        .review-snip:hover {
+            border-color: rgba(212, 175, 55, 0.2);
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        .snip-stars {
+            color: var(--gold);
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .snip-text {
+            font-size: 1.1rem;
+            font-style: italic;
+            line-height: 1.6;
+            color: #f0f7f4;
+        }
+
+        /* Final CTA */
+        .shop-cta {
+            padding: 10rem 0 12rem;
+            text-align: center;
+        }
+
+        .shop-cta h2 {
+            font-size: clamp(2.5rem, 5vw, 3.5rem);
+            margin-bottom: 1.5rem;
+        }
+
+        .shop-cta p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            margin-bottom: 3rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-btns {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        @media (max-width: 768px) {
+            .shop-header {
+                padding-top: 10rem;
+            }
+
+            .premium-product-card {
+                padding: 2rem;
+            }
+
+            .product-name {
+                font-size: 1.75rem;
+            }
+        }
+    </style>
+</head>
+
+<body class="shop-minimal-page">
+
+    <div class="ambient-glow"></div>
+    <div class="ambient-glow ambient-glow-2"></div>
+
+    <nav class="navbar scrolled" id="main-nav">
+        <div class="logo">
+            <a href="index.html"
+                style="text-decoration: none; color: inherit; display: flex; align-items: center; gap: 0.5rem;">
+                <span class="material-symbols-outlined">eco</span>
+                ZenvyraHerb
+            </a>
+        </div>
+        <div class="nav-links">
+            <a href="index.html" class="nav-item" data-nav-item="home">Home</a>
+            <a href="ingredients.html" class="nav-item" data-nav-item="ingredients">Ingredients</a>
+            <a href="index.html#science" class="nav-item" data-nav-item="science">Science</a>
+            <a href="shop.html" class="nav-item" data-nav-item="shop">Shop</a>
+            <a href="contact.html" class="nav-item" data-nav-item="contact">Contact</a>
+        </div>
+        <div class="nav-actions">
+            <button id="btn-cart" class="btn-icon" aria-label="Open Cart">
+                <span class="material-symbols-outlined">shopping_cart</span>
+            </button>
+            <button id="btn-mobile-menu" class="btn-icon">
+                <span class="material-symbols-outlined">menu</span>
+            </button>
+        </div>
+    </nav>
+
+    <main class="shop-container">
+        <!-- Header Section -->
+        <header class="shop-header fade-in-up">
+            <h1>Shop Herbal Hair Care</h1>
+            <p>Explore our herbal products crafted with powerful botanical ingredients for healthier and stronger hair.
+            </p>
+        </header>
+
+        <!-- Product Grid Section -->
+        <section class="product-focus-grid">
+            <div class="premium-product-card fade-in-up" style="transition-delay: 0.2s;">
+                <div class="product-image-box">
+                    <img src="assets/zenvyra_bottle.png" alt="ZenvyraHerb Herbal Shampoo">
+                </div>
+                <h2 class="product-name">ZenvyraHerb Herbal Shampoo</h2>
+                <p class="product-short-desc">A botanical shampoo designed to gently cleanse, nourish the scalp, and
+                    support healthier hair.</p>
+                <div class="product-rating">
+                    <div class="stars">
+                        <span class="material-symbols-outlined fill">star</span>
+                        <span class="material-symbols-outlined fill">star</span>
+                        <span class="material-symbols-outlined fill">star</span>
+                        <span class="material-symbols-outlined fill">star</span>
+                        <span class="material-symbols-outlined fill">star</span>
+                    </div>
+                    <span class="review-count">(1,248 reviews)</span>
+                </div>
+                <div class="product-price-tag">
+                    <span class="price-sale"><span class="loading-dots">...</span></span>
+                </div>
+                <div class="card-actions">
+                    <a href="product.html" class="btn-pdp">View Product</a>
+                    <button class="btn-atc" id="shop-atc-btn">Add to Cart</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Trust Indicators Section -->
+        <section class="trust-section fade-in-up">
+            <div class="trust-grid">
+                <div class="trust-badge">
+                    <span class="material-symbols-outlined">spa</span>
+                    <p>100% Herbal Inspired Formula</p>
+                </div>
+                <div class="trust-badge">
+                    <span class="material-symbols-outlined">diversity_3</span>
+                    <p>Suitable for All Hair Types</p>
+                </div>
+                <div class="trust-badge">
+                    <span class="material-symbols-outlined">water_drop</span>
+                    <p>Gentle for Daily Use</p>
+                </div>
+                <div class="trust-badge">
+                    <span class="material-symbols-outlined">compost</span>
+                    <p>Crafted with Botanical Ingredients</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Customer Review Highlight -->
+        <section class="reviews-highlight fade-in-up">
+            <div class="reviews-grid-mini">
+                <div class="review-snip">
+                    <div class="snip-stars">★★★★★</div>
+                    <p class="snip-text">"My hair feels softer and healthier after just a few washes."</p>
+                </div>
+                <div class="review-snip">
+                    <div class="snip-stars">★★★★★</div>
+                    <p class="snip-text">"The herbal ingredients make this shampoo feel very natural and refreshing."
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Final Call To Action -->
+        <section class="shop-cta fade-in-up">
+            <h2 class="text-gradient">Start Your Herbal Hair Care Journey</h2>
+            <p>Experience the power of herbal ingredients designed to support stronger and healthier hair.</p>
+            <div class="cta-btns">
+                <a href="product.html" class="btn btn-primary btn-large">View Product</a>
+                <a href="ingredients.html" class="btn btn-outline btn-large">Explore Ingredients</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content fade-in-up">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <span class="material-symbols-outlined">eco</span>
+                        ZenvyraHerb
+                    </div>
+                    <p style="margin-top: 1rem;">Botanical elegance redefined. Healing your hair with the finest natural
+                        ingredients from around the world.</p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-column">
+                        <h4>Shop</h4>
+                        <a href="shop.html">All Products</a>
+                        <a href="ingredients.html">Our Ingredients</a>
+                        <a href="index.html#science">The Science</a>
+                    </div>
+                    <div class="footer-column">
+                        <h4>About</h4>
+                        <a href="about.html#story">Our Story</a>
+                        <a href="about.html#sustainability">Sustainability</a>
+                        <a href="about.html#lab-results">Lab Results</a>
+                    </div>
+                    <div class="footer-column">
+                        <h4>Support</h4>
+                        <a href="contact.html">Contact Us</a>
+                        <a href="about.html#faq">FAQ</a>
+                        <a href="about.html#shipping">Shipping & Returns</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                &copy; 2026 ZenvyraHerb Lab. All rights reserved. | <a href="about.html#faq"
+                    style="color:var(--text-muted); text-decoration:none;">Privacy</a> | <a href="about.html#faq"
+                    style="color:var(--text-muted); text-decoration:none;">Terms</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Essential Scripts -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Mobile Menu Toggle
+            const btnMobileMenu = document.getElementById('btn-mobile-menu');
+            const navLinks = document.querySelector('.nav-links');
+            if (btnMobileMenu && navLinks) {
+                btnMobileMenu.addEventListener('click', () => {
+                    navLinks.classList.toggle('active');
+                });
+            }
+
+            // Simple Reveal Animation
+            const observerOptions = {
+                threshold: 0.15
+            };
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.fade-in-up').forEach(el => observer.observe(el));
+        });
+    </script>
+    <script src="cart.js"></script>
+    <script type="module" src="main.js"></script>
+
+
+
+    <script type="module">
+        import { db, doc, onSnapshot } from "./firebase-config.js";
+        
+        const priceTag = document.querySelector('.product-price-tag');
+        const atcBtn = document.querySelector('.btn-atc');
+
+        // Instant Cache Load
+        const cachedData = localStorage.getItem('zenvyra_product_shampoo-premium');
+        if (cachedData) {
+            try {
+                const variants = JSON.parse(cachedData);
+                updateShopUI(variants[0]);
+            } catch (e) { }
+        }
+
+        onSnapshot(doc(db, "products", "shampoo-premium"), (docSnap) => {
+            if (!docSnap.exists() || !docSnap.data().variants) return;
+            const variants = docSnap.data().variants;
+            if (variants.length === 0) return;
+
+            // Update Cache
+            localStorage.setItem('zenvyra_product_shampoo-premium', JSON.stringify(variants));
+            updateShopUI(variants[0]);
+        });
+
+        function updateShopUI(v) {
+            if (!v) return;
+            const hasSale = v.onSale && v.salePrice && v.salePrice < v.regularPrice;
+            const regPrice = v.regularPrice || v.price || 0;
+            const salePrice = v.salePrice || 0;
+            const activePrice = hasSale ? salePrice : regPrice;
+
+            if (priceTag) {
+                if (hasSale) {
+                    priceTag.innerHTML = `
+                        <span class="price-sale">Rs. ${salePrice.toLocaleString()}</span>
+                        <span class="price-regular">Rs. ${regPrice.toLocaleString()}</span>
+                    `;
+                    // Add badge if not exists
+                    if (!document.querySelector('.discount-badge')) {
+                        const badge = document.createElement('div');
+                        badge.className = 'discount-badge';
+                        const percent = Math.round(((regPrice - salePrice) / regPrice) * 100);
+                        badge.textContent = `${percent}% OFF`;
+                        document.querySelector('.premium-product-card').appendChild(badge);
+                    }
+                } else {
+                    priceTag.innerHTML = `<span class="price-sale">Rs. ${regPrice.toLocaleString()}</span>`;
+                    const badge = document.querySelector('.discount-badge');
+                    if (badge) badge.remove();
+                }
+            }
+
+            const atcBtn = document.getElementById('shop-atc-btn');
+            if (atcBtn) {
+                atcBtn.onclick = () => addToCart('shampoo-premium', 'ZenvyraHerb Herbal Shampoo', regPrice, salePrice, !!v.onSale, v.size || '100ml', 'assets/zenvyra_bottle.png');
+            }
+        }
+    </script>
+</body>
+
+</html>

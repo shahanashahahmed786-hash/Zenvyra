@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Discover the journey, values, and scientific commitment of ZenvyraHerb. Learn about our story, sustainability, and lab-tested safety.">
+    <title>About Our Brand | ZenvyraHerb Botanical Science</title>
+    <!-- Modern Font: Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    <!-- Material Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Three.js Import Map -->
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+            "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+        }
+    }
+    </script>
+    
+    <!-- GSAP for Scroll Animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <style>
+        /* Specific Styles for About Page */
+        .info-page {
+            scroll-behavior: smooth;
+        }
+
+        .info-section {
+            padding: 8rem 5%;
+            position: relative;
+            z-index: 20;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .info-section:nth-child(even) {
+            background: rgba(13, 30, 22, 0.3);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .text-content {
+            font-size: 1.15rem;
+            line-height: 1.8;
+            color: var(--text-muted);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .text-content p {
+            margin-bottom: 1.5rem;
+        }
+
+        .highlight-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .highlight-item {
+            background: rgba(13, 30, 22, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--border-light);
+            border-radius: 1.5rem;
+            padding: 2.5rem;
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .highlight-item:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
+            box-shadow: 0 10px 30px rgba(17, 212, 147, 0.1);
+        }
+
+        .highlight-icon {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+        }
+
+        .highlight-item h4 {
+            color: var(--text-main);
+            margin-bottom: 1rem;
+            font-size: 1.25rem;
+        }
+
+        /* Timeline Styles */
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 4rem auto 0;
+            padding-left: 2rem;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, var(--primary), var(--gold));
+            opacity: 0.3;
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-bottom: 3rem;
+        }
+
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            left: -2.35rem;
+            top: 0.5rem;
+            width: 12px;
+            height: 12px;
+            background: var(--gold);
+            border: 3px solid var(--bg-dark);
+            border-radius: 50%;
+            z-index: 1;
+        }
+
+        .timeline-date {
+            font-weight: 700;
+            color: var(--gold);
+            margin-bottom: 0.5rem;
+        }
+
+        /* FAQ Accordion */
+        .faq-accordion {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-card {
+            background: rgba(13, 30, 22, 0.6);
+            border: 1px solid var(--border-light);
+            border-radius: 1rem;
+            margin-bottom: 1rem;
+            overflow: hidden;
+            transition: var(--transition);
+        }
+
+        .faq-trigger {
+            padding: 1.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            width: 100%;
+            background: none;
+            border: none;
+            color: var(--text-main);
+            font-family: inherit;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-align: left;
+        }
+
+        .faq-content {
+            padding: 0 2rem 1.5rem;
+            color: var(--text-muted);
+            line-height: 1.7;
+            display: none;
+        }
+
+        .faq-card.active .faq-content {
+            display: block;
+        }
+
+        .faq-card.active {
+            border-color: var(--primary);
+            background: rgba(13, 30, 22, 0.8);
+        }
+
+        .faq-icon {
+            transition: transform 0.3s ease;
+        }
+
+        .faq-card.active .faq-icon {
+            transform: rotate(180deg);
+            color: var(--primary);
+        }
+
+        /* Shipping & Returns Details */
+        .policy-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            margin-top: 2rem;
+        }
+
+        .policy-group h4 {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            color: var(--primary);
+            font-size: 1.4rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .policy-group ul {
+            list-style: none;
+        }
+
+        .policy-group li {
+            position: relative;
+            padding-left: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--text-muted);
+        }
+
+        .policy-group li::before {
+            content: 'check_circle';
+            font-family: 'Material Symbols Outlined';
+            position: absolute;
+            left: 0;
+            top: 0.2rem;
+            font-size: 1rem;
+            color: var(--gold);
+        }
+
+        @media (max-width: 768px) {
+            .hero-simple { padding-top: 8rem; }
+            .info-section { padding: 4rem 5%; }
+            .policy-grid { gap: 2rem; }
+        }
+        .important-note-box {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.1), rgba(212, 175, 55, 0.05));
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 1.5rem;
+            padding: 2rem;
+            margin-bottom: 3rem;
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .important-note-box p {
+            color: var(--text-main);
+            margin: 0;
+            line-height: 1.6;
+            font-size: 1rem;
+        }
+
+        .note-icon {
+            font-size: 2.5rem;
+            color: var(--gold);
+        }
+
+        @media (max-width: 768px) {
+            .important-note-box {
+                flex-direction: column;
+                text-align: center;
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body class="info-page">
+    <!-- Abstract Background Effects -->
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+
+    <nav class="navbar" id="main-nav">
+        <div class="logo">
+            <a href="index.html"
+                style="text-decoration: none; color: inherit; display: flex; align-items: center; gap: 0.5rem;">
+                <span class="material-symbols-outlined">eco</span>
+                ZenvyraHerb
+            </a>
+        </div>
+        <div class="nav-links">
+            <a href="index.html" class="nav-item" data-nav-item="home">Home</a>
+            <a href="ingredients.html" class="nav-item" data-nav-item="ingredients">Ingredients</a>
+            <a href="index.html#science" class="nav-item" data-nav-item="science">Science</a>
+            <a href="shop.html" class="nav-item" data-nav-item="shop">Shop</a>
+            <a href="contact.html" class="nav-item" data-nav-item="contact">Contact</a>
+        </div>
+        <div class="nav-actions">
+            <button id="btn-cart" class="btn-icon" aria-label="Open Cart">
+                <span class="material-symbols-outlined">shopping_cart</span>
+            </button>
+            <button id="btn-mobile-menu" class="btn-icon">
+                <span class="material-symbols-outlined">menu</span>
+            </button>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero-simple">
+            <div class="hero-content-wide fade-in-up">
+                <div class="badge">
+                    <span class="badge-dot"></span> Transparency & Trust
+                </div>
+                <h1 class="hero-title">Rooted in Nature,<br><span class="text-gradient">Built on Trust</span></h1>
+                <p class="hero-desc">
+                    At ZenvyraHerb, we believe that true beauty begins with purity. Discover the values and science that shape our botanical formulations.
+                </p>
+            </div>
+        </section>
+
+        <!-- 1. OUR STORY SECTION -->
+        <section id="story" class="info-section">
+            <div class="section-header fade-in-up">
+                <h2 class="section-title">Our Story</h2>
+                <p class="section-subtitle">A journey from ancient roots to modern results.</p>
+            </div>
+
+            <div class="text-content fade-in-up">
+                <p><strong>The Inspiration:</strong> ZenvyraHerb didn't begin in a corporate boardroom, but in the quiet mist of high-altitude botanical gardens. Our founder, a lifelong advocate for natural healing, witnessed the toll that modern "fast beauty" took on people's confidence—thinning hair, irritated scalps, and the loss of natural vitality. Zenvyra was born from a desire to bridge the gap between ancient botanical wisdom and modern precision.</p>
+                <p><strong>The Problem:</strong> We discovered that 90% of commercial hair products rely on harsh surfactants and synthetic coatings. They give the illusion of health while slowly suffocating the hair follicle. We saw a world where people were settling for chemical-laden temporary fixes that caused long-term damage.</p>
+                <p><strong>The Solution:</strong> Our team spent nearly two years researching cold-extraction methods that preserve the "life force" of plants like Ashwagandha and Holy Basil. We moved away from the lab-created synthetic world and into the restorative world of nature. Every drop of ZenvyraHerb is a testament to the belief that nature doesn't need chemicals to be powerful.</p>
+                <p><strong>Our Mission:</strong> To redefine botanical elegance by providing hair care that is as transparent as it is effective. We don't just sell shampoo; we provide a return to purity for those who value their well-being and the planet.</p>
+            </div>
+
+            <div class="timeline fade-in-up">
+                <div class="timeline-item">
+                    <div class="timeline-date">2021: The Seed</div>
+                    <p>Rigorous research into traditional Ayurvedic and botanical ingredients begins in our lab.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">2022: Perfecting the Formula</div>
+                    <p>After 18 months of testing, we achieved a perfect balance of 15+ bio-active botanicals.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">2023: ZenvyraHerb Launch</div>
+                    <p>We introduced our flagship Herbal Recovery shampoo to the world, focused on restoration.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">Today: Growing Community</div>
+                    <p>Helping thousands of people reclaim their hair health through the power of botanical science.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. SUSTAINABILITY SECTION -->
+        <section id="sustainability" class="info-section">
+            <div class="section-header fade-in-up">
+                <h2 class="section-title">Sustainability & Responsibility</h2>
+                <p class="section-subtitle">Caring for your hair means caring for the earth.</p>
+            </div>
+
+            <div class="text-content fade-in-up" style="text-align: center; margin-bottom: 3rem;">
+                <p>We believe that luxury shouldn't come at the cost of our environment. Our commitment to sustainability is woven into every step of our process, from the soil to your shelf.</p>
+            </div>
+
+            <div class="highlight-grid fade-in-up">
+                <div class="highlight-item">
+                    <span class="material-symbols-outlined highlight-icon">eco</span>
+                    <h4>Ethical Sourcing</h4>
+                    <p>We partner with small-scale farmers who use sustainable harvesting methods, ensuring plant health and fair wages.</p>
+                </div>
+                <div class="highlight-item">
+                    <span class="material-symbols-outlined highlight-icon">recycling</span>
+                    <h4>Eco Packaging</h4>
+                    <p>Our bottles are made from 100% recyclable materials, designed to minimize waste and environmental impact.</p>
+                </div>
+                <div class="highlight-item">
+                    <span class="material-symbols-outlined highlight-icon">block</span>
+                    <h4>No Harmful Chemicals</h4>
+                    <p>Zero sulfates, parabens, or synthetic dyes. We keep our formulas clean and biodegradable.</p>
+                </div>
+                <div class="highlight-item">
+                    <span class="material-symbols-outlined highlight-icon">public</span>
+                    <h4>Environmental Care</h4>
+                    <p>A portion of every sale goes toward reforestation projects and protecting botanical diversity.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. LAB RESULTS SECTION -->
+        <section id="lab-results" class="info-section">
+            <div class="section-header fade-in-up">
+                <h2 class="section-title">Lab Tested & Proven Safe</h2>
+                <p class="section-subtitle">Scientific validation for botanical efficacy.</p>
+            </div>
+
+            <div class="text-content fade-in-up" style="text-align: center; margin-bottom: 3rem;">
+                <p>Nature provides the ingredients, but science ensures they work. Every batch of ZenvyraHerb undergoes rigorous testing in clinical environments to guarantee safety and potency.</p>
+            </div>
+
+            <div class="highlight-grid fade-in-up">
+                <div class="highlight-item">
+                    <span class="material-symbols-outlined highlight-icon">health_and_safety</span>
+                    <h4>Dermatologically Tested</h4>
+                    <p>Our formula is clinically tested to be gentle on all scalp types, including sensitive skin.</p>
+                </div>
+                <div class="highlight-item">
+                    <span class="material-symbols-outlined highlight-icon">verified</span>
+                    <h4>Purity Guaranteed</h4>
+                    <p>Independently verified to be free from heavy metals, pesticides, and microbial contaminants.</p>
+                </div>
+                <div class="highlight-item">
+                    <span class="material-symbols-outlined highlight-icon">science</span>
+                    <h4>Active Bio-Actives</h4>
+                    <p>Standardized testing ensures that our herbal extracts contain the maximum level of beneficial compounds.</p>
+                </div>
+            </div>
+
+            <div class="text-content fade-in-up" style="margin-top: 3rem; text-align: center;">
+                <div class="badge" style="margin-bottom: 0;">
+                    <span class="material-symbols-outlined" style="font-size: 1.2rem; color: var(--primary);">check_circle</span>
+                    Safe for Colored Hair &bull; Sulfate Free &bull; Paraben Free
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. FAQ SECTION -->
+        <section id="faq" class="info-section">
+            <div class="section-header fade-in-up">
+                <h2 class="section-title">Frequently Asked Questions</h2>
+                <p class="section-subtitle">Everything you need to know about ZenvyraHerb.</p>
+            </div>
+
+            <div class="faq-accordion fade-in-up">
+                <div class="faq-card">
+                    <button class="faq-trigger">
+                        <span>Is this shampoo safe for daily use?</span>
+                        <span class="material-symbols-outlined faq-icon">expand_more</span>
+                    </button>
+                    <div class="faq-content">
+                        <p>Absolutely! Our formula is designed to be gentle enough for daily use. Unlike chemical shampoos that strip the hair, our botanical blend nourishes the scalp with every wash, maintaining its natural balance.</p>
+                    </div>
+                </div>
+
+                <div class="faq-card">
+                    <button class="faq-trigger">
+                        <span>Is it suitable for all hair types?</span>
+                        <span class="material-symbols-outlined faq-icon">expand_more</span>
+                    </button>
+                    <div class="faq-content">
+                        <p>Yes, ZenvyraHerb is formulated to benefit all hair types—from oily and fine to dry and coarse. The adaptogenic herbs in our blend help balance the scalp according to its specific needs.</p>
+                    </div>
+                </div>
+
+                <div class="faq-card">
+                    <button class="faq-trigger">
+                        <span>Does it contain sulfates or parabens?</span>
+                        <span class="material-symbols-outlined faq-icon">expand_more</span>
+                    </button>
+                    <div class="faq-content">
+                        <p>Never. We are committed to "Clean Beauty." Our products are 100% free from harsh sulfates (SLS/SLES), parabens, silicones, and synthetic fragrances that can harm your health and the environment.</p>
+                    </div>
+                </div>
+
+                <div class="faq-card">
+                    <button class="faq-trigger">
+                        <span>How long before I see results?</span>
+                        <span class="material-symbols-outlined faq-icon">expand_more</span>
+                    </button>
+                    <div class="faq-content">
+                        <p>Most users report a visible difference in hair texture and scalp hydration within 3-4 weeks of consistent use. For structural strength and reduced hair fall, we recommend a 3-month botanical journey.</p>
+                    </div>
+                </div>
+
+                <div class="faq-card">
+                    <button class="faq-trigger">
+                        <span>Is it safe for colored or treated hair?</span>
+                        <span class="material-symbols-outlined faq-icon">expand_more</span>
+                    </button>
+                    <div class="faq-content">
+                        <p>Yes! Since we don't use harsh stripping agents like sulfates, ZenvyraHerb is exceptionally gentle on color-treated hair. It helps preserve your color's vibrancy while repairing chemical damage from standard processing.</p>
+                    </div>
+                </div>
+
+                <div class="faq-card">
+                    <button class="faq-trigger">
+                        <span>Can both men and women use it?</span>
+                        <span class="material-symbols-outlined faq-icon">expand_more</span>
+                    </button>
+                    <div class="faq-content">
+                        <p>Yes, our formula is unisex. Both men and women experience shared benefits from our scalp-strengthening botanicals, as hair health is a universal need regardless of gender or hair length.</p>
+                    </div>
+                </div>
+
+                <div class="faq-card">
+                    <button class="faq-trigger">
+                        <span>Are your products cruelty-free?</span>
+                        <span class="material-symbols-outlined faq-icon">expand_more</span>
+                    </button>
+                    <div class="faq-content">
+                        <p>Absolutely. We are strictly against animal testing. Our products are tested purely in clinical lab environments with dermatological supervision to ensure human safety without harming our animal friends.</p>
+                    </div>
+                </div>
+
+                <div class="faq-card">
+                    <button class="faq-trigger">
+                        <span>Can I cancel or change my order?</span>
+                        <span class="material-symbols-outlined faq-icon">expand_more</span>
+                    </button>
+                    <div class="faq-content">
+                        <p>Orders can be cancelled or modified within 2 hours of placement. Once the order moves into our dispatch queue for packaging, we are unable to make changes. Please note that we do not accept returns or exchanges based on personal preference after delivery.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. SHIPPING & RETURNS SECTION -->
+        <section id="shipping" class="info-section">
+            <div class="section-header fade-in-up">
+                <h2 class="section-title">Shipping & Returns</h2>
+                <p class="section-subtitle">Professional service from our door to yours.</p>
+            </div>
+
+            <!-- Important Note Box -->
+            <div class="important-note-box fade-in-up">
+                <span class="material-symbols-outlined note-icon">warning</span>
+                <p><strong>IMPORTANT NOTE:</strong> To ensure fairness and hygiene, we do not accept returns based on personal preference after use. Please review all product details carefully before placing your order.</p>
+            </div>
+
+            <div class="policy-grid fade-in-up">
+                <div class="policy-group glass-panel">
+                    <h4><span class="material-symbols-outlined">assignment_return</span> Returns & Exchange Policy</h4>
+                    <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1.5rem; line-height: 1.6;">At ZenvyraHerb, we maintain strict quality control. Returns or exchanges are accepted ONLY under the following conditions:</p>
+                    
+                    <h5 style="color: var(--primary); font-size: 1rem; margin-bottom: 0.5rem;">Accepted If:</h5>
+                    <ul style="margin-bottom: 1.5rem;">
+                        <li>Product is received physically damaged.</li>
+                        <li>The wrong item was delivered to you.</li>
+                    </ul>
+
+                    <h5 style="color: #e74c3c; font-size: 1rem; margin-bottom: 0.5rem;">Not Accepted If:</h5>
+                    <ul style="margin-bottom: 1.5rem;">
+                        <li>Product has been opened or used.</li>
+                        <li>Customer "changes their mind" after delivery.</li>
+                    </ul>
+
+                    <div style="background: rgba(231, 76, 60, 0.1); padding: 1rem; border-radius: 1rem; border: 1px solid rgba(231, 76, 60, 0.2); margin-bottom: 1.5rem;">
+                        <p style="color: #e74c3c; font-weight: 700; margin-bottom: 0;">24-HOUR COMPLAINT LIMIT:</p>
+                        <p style="font-size: 0.85rem; color: var(--text-muted);">Any issue must be reported within 24 hours of delivery. No claims will be entertained after this period.</p>
+                    </div>
+
+                    <h5 style="color: var(--gold); font-size: 1rem; margin-bottom: 0.5rem;">Process & Proof Required:</h5>
+                    <ul>
+                        <li>Clear photos of the product and original invoice.</li>
+                        <li>Condition of the outer packaging.</li>
+                        <li>Contact us via the <a href="contact.html" style="color:var(--primary);">Contact Page</a> or WhatsApp.</li>
+                        <li>After verification, a replacement will be issued.</li>
+                    </ul>
+                </div>
+
+                <div class="policy-group glass-panel">
+                    <h4><span class="material-symbols-outlined">local_shipping</span> Shipping Policy</h4>
+                    <ul>
+                        <li><strong>Delivery Time:</strong> Standard delivery takes 3–5 working days nationwide.</li>
+                        <li><strong>Nationwide Coverage:</strong> We deliver to all cities and regions across Pakistan.</li>
+                        <li><strong>Order Tracking:</strong> A unique Tracking ID will be provided via SMS/Email after dispatch.</li>
+                        <li><strong>Payment Methods:</strong> We accept Cash on Delivery (COD) and Online Payments (Easypaisa / JazzCash).</li>
+                        <li><strong>Secure Shipping:</strong> All orders are packed in reinforced, tamper-evident packaging.</li>
+                    </ul>
+
+                    <div style="margin-top: 2rem; text-align: center;">
+                        <div class="badge" style="margin: 0; background: rgba(17, 212, 147, 0.05); border: 1px solid rgba(17, 212, 147, 0.1);">
+                            <span class="material-symbols-outlined" style="font-size: 1.2rem; color: var(--primary);">verified</span>
+                            Authentic Products & Secure Delivery
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Final CTA -->
+        <section class="cta-section">
+            <div class="cta-container fade-in-up">
+                <div class="cta-content">
+                    <h2 class="cta-title">Ready for Your<br><span class="text-gradient">Botanical Journey?</span></h2>
+                    <p class="cta-desc">Join thousands who have switched to a cleaner, more effective hair care routine.</p>
+                    <div class="cta-actions">
+                        <a href="shop.html" class="btn btn-primary btn-large btn-glow-effect">Shop the Collection</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <span class="material-symbols-outlined">eco</span>
+                        ZenvyraHerb
+                    </div>
+                    <p style="margin-top: 1rem;">Botanical elegance redefined. Healing your hair with the finest natural ingredients from around the world.</p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-column">
+                        <h4>Shop</h4>
+                        <a href="shop.html">All Products</a>
+                        <a href="ingredients.html">Our Ingredients</a>
+                        <a href="index.html#science">The Science</a>
+                    </div>
+                    <div class="footer-column">
+                        <h4>About</h4>
+                        <a href="about.html#story">Our Story</a>
+                        <a href="about.html#sustainability">Sustainability</a>
+                        <a href="about.html#lab-results">Lab Results</a>
+                    </div>
+                    <div class="footer-column">
+                        <h4>Support</h4>
+                        <a href="contact.html">Contact Us</a>
+                        <a href="about.html#faq">FAQ</a>
+                        <a href="about.html#shipping">Shipping & Returns</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                &copy; 2026 ZenvyraHerb Lab. All rights reserved. | <a href="#" style="color:var(--text-muted); text-decoration:none;">Privacy</a> | <a href="#" style="color:var(--text-muted); text-decoration:none;">Terms</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="cart.js"></script>
+    <script type="module" src="main.js"></script>
+
+    <script>
+        // FAQ Accordion Logic
+        document.querySelectorAll('.faq-trigger').forEach(trigger => {
+            trigger.addEventListener('click', () => {
+                const card = trigger.parentElement;
+                const isActive = card.classList.contains('active');
+                
+                // Close all other FAQ cards
+                document.querySelectorAll('.faq-card').forEach(c => c.classList.remove('active'));
+                
+                if (!isActive) {
+                    card.classList.add('active');
+                }
+            });
+        });
+
+        // GSAP Scroll Animations
+        gsap.registerPlugin(ScrollTrigger);
+
+        document.querySelectorAll('.fade-in-up').forEach(elem => {
+            gsap.fromTo(elem, {
+                opacity: 0,
+                y: 50
+            }, {
+                opacity: 1,
+                y: 0,
+                duration: 1,
+                ease: "power2.out",
+                scrollTrigger: {
+                    trigger: elem,
+                    start: "top 85%",
+                    toggleActions: "play none none none"
+                }
+            });
+        });
+        
+        // Handle hash navigation to show expanded FAQ if needed or scroll correctly
+        window.addEventListener('load', () => {
+            if (window.location.hash) {
+                const target = document.querySelector(window.location.hash);
+                if (target) {
+                    setTimeout(() => {
+                        target.scrollIntoView({ behavior: 'smooth' });
+                    }, 100);
+                }
+            }
+        });
+    </script>
+</body>
+
+</html>
